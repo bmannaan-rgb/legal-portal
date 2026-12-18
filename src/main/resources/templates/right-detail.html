@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/head :: head(${right.title})}"></head>
+<body>
+<a class="skip-link" href="#mainContent">Skip to main content</a>
+<th:block th:replace="~{fragments/header :: siteHeader}"></th:block>
+
+<main id="mainContent">
+    <section class="page-hero">
+        <div class="container page-hero-inner">
+            <p class="eyebrow"><span class="eyebrow-line"></span><span th:text="${right.category}">Category</span></p>
+            <h1 class="page-hero-title" th:text="${right.title}">Right Title</h1>
+            <p class="page-hero-text" th:text="${right.summary}">Summary</p>
+            <div class="page-hero-meta">
+                <span class="meta-pill"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> <span th:text="${right.category}">Category</span></span>
+                <span class="meta-pill"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Official source linked</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="breadcrumb-bar">
+        <div class="container">
+            <nav aria-label="Breadcrumb">
+                <ol class="breadcrumb">
+                    <li><a th:href="@{/}">Home</a></li>
+                    <li><a th:href="@{/rights}">Know Your Rights</a></li>
+                    <li class="current" aria-current="page" th:text="${right.title}">Right</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container detail-layout">
+            <div class="detail-main">
+                <div class="detail-card" id="printArea">
+                    <div class="detail-meta">
+                        <span class="badge" th:text="${right.category}">Category</span>
+                        <span class="badge badge-outline"><i class="fa-solid fa-book" aria-hidden="true"></i>&nbsp; Awareness topic</span>
+                    </div>
+
+                    <div class="detail-section">
+                        <h2><i class="fa-solid fa-circle-question" aria-hidden="true"></i> What is this right?</h2>
+                        <p th:text="${right.whatIsIt}"></p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h2><i class="fa-solid fa-star" aria-hidden="true"></i> Why it matters</h2>
+                        <p th:text="${right.whyItMatters}"></p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h2><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Simple explanation</h2>
+                        <p th:text="${right.simpleExplanation}"></p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h2><i class="fa-solid fa-users" aria-hidden="true"></i> Who is protected / who can use it</h2>
+                        <p th:text="${right.whoIsProtected}"></p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h2><i class="fa-solid fa-gavel" aria-hidden="true"></i> Relevant law / provision</h2>
+                        <p th:text="${right.relevantLaw}"></p>
+                        <p class="mt-8" style="font-size:0.86rem; color: var(--text-muted);"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Only well-known provisions are shown. Read the full, official text on the source link below.</p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h2><i class="fa-solid fa-people-arrows" aria-hidden="true"></i> Real-life example</h2>
+                        <p th:text="${right.example}"></p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h2><i class="fa-solid fa-list-check" aria-hidden="true"></i> What you can do</h2>
+                        <p th:text="${right.whatYouCanDo}"></p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h2><i class="fa-solid fa-link" aria-hidden="true"></i> Official source</h2>
+                        <p>
+                            <a class="source-link" th:href="${right.officialSourceUrl}" target="_blank" rel="noopener noreferrer">
+                                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                <span th:text="${right.officialSourceName}">Official source</span>
+                            </a>
+                        </p>
+                        <p class="mt-8" style="font-size:0.86rem; color: var(--text-muted); word-break: break-all;" th:text="${right.officialSourceUrl}"></p>
+                    </div>
+
+                    <div class="disclaimer-inline">
+                        <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                        <p><strong>Disclaimer:</strong> This page provides general legal information for awareness only. It is not legal advice. For advice about your specific situation, consult a qualified lawyer or an authorised Legal Services Authority.</p>
+                    </div>
+
+                    <div class="detail-actions no-print">
+                        <button type="button" class="btn btn-outline" id="printBtn"><i class="fa-solid fa-print" aria-hidden="true"></i> Print / Save as PDF</button>
+                        <button type="button" class="btn btn-secondary" id="shareBtn"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share</button>
+                        <a th:href="@{/rights}" class="btn btn-secondary"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to all rights</a>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="detail-aside">
+                <div class="aside-card">
+                    <h3><i class="fa-solid fa-compass" aria-hidden="true"></i> Quick actions</h3>
+                    <div class="aside-links">
+                        <a th:href="@{/legal-aid}"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Find free legal aid</a>
+                        <a th:href="@{/complaints}"><i class="fa-solid fa-file-circle-check" aria-hidden="true"></i> See complaint procedures</a>
+                        <a th:href="@{/resources}"><i class="fa-solid fa-book" aria-hidden="true"></i> Official resources</a>
+                        <a th:href="@{/faq}"><i class="fa-solid fa-circle-question" aria-hidden="true"></i> Read FAQs</a>
+                    </div>
+                </div>
+
+                <div class="aside-card" th:if="${relatedRights != null and !#lists.isEmpty(relatedRights)}">
+                    <h3><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Related topics</h3>
+                    <div class="aside-links">
+                        <a th:each="r : ${relatedRights}" th:href="@{'/rights/' + ${r.id}}">
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            <span th:text="${r.title}">Related</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="aside-card">
+                    <h3><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Need urgent help?</h3>
+                    <p>For emergencies, call <a href="tel:112" style="font-weight:700; color:#a07f12;">112</a>. For women in distress: <a href="tel:181" style="font-weight:700; color:#a07f12;">181</a>. For cyber fraud: <a href="tel:1930" style="font-weight:700; color:#a07f12;">1930</a>. Verify on official sites.</p>
+                </div>
+            </aside>
+        </div>
+    </section>
+</main>
+
+<th:block th:replace="~{fragments/footer :: siteFooter}"></th:block>
+
+<script th:src="@{/js/main.js}"></script>
+<script th:src="@{/js/search.js}"></script>
+<script th:src="@{/js/chatbot.js}"></script>
+<script>
+    (function () {
+        const printBtn = document.getElementById('printBtn');
+        if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
+
+        const shareBtn = document.getElementById('shareBtn');
+        if (shareBtn) shareBtn.addEventListener('click', async function () {
+            const shareData = { title: document.title, text: 'Legal awareness information from Legal Aid Portal', url: window.location.href };
+            if (navigator.share) {
+                try { await navigator.share(shareData); }
+                catch (e) { /* user cancelled */ }
+            } else {
+                try {
+                    await navigator.clipboard.writeText(window.location.href);
+                    window.showToast('Page link copied to clipboard.', 'success');
+                } catch (e) {
+                    window.prompt('Copy this link:', window.location.href);
+                }
+            }
+        });
+    })();
+</script>
+</body>
+</html>

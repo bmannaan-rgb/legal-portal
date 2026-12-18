@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<!--
+  Optional layout reference fragment.
+  The pages in this project compose the layout using:
+    - fragments/head :: head(title)
+    - fragments/header :: siteHeader
+    - fragments/footer :: siteFooter
+  This keeps templates easy to read for beginners while remaining consistent.
+  You can also use this fragment as a base pattern if you prefer th:replace composition.
+-->
+<head th:fragment="baseHead(title)">
+    <th:block th:replace="~{fragments/head :: head(${title})}"></th:block>
+</head>
+<body></body>
+</html>

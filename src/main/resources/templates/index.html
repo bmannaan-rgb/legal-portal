@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/head :: head('Home')}"></head>
+<body>
+<a class="skip-link" href="#mainContent">Skip to main content</a>
+
+<th:block th:replace="~{fragments/header :: siteHeader}"></th:block>
+
+<main id="mainContent">
+
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" aria-label="Introduction">
+        <div class="hero-bg-shape hero-bg-shape-1"></div>
+        <div class="hero-bg-shape hero-bg-shape-2"></div>
+        <div class="container hero-inner">
+            <div class="hero-content">
+                <p class="eyebrow hero-eyebrow">
+                    <span class="eyebrow-line"></span>
+                    <span>Free &bull; Trusted &bull; For Every Citizen</span>
+                </p>
+                <h1 class="hero-title">
+                    Know Your Rights.
+                    <span class="hero-title-accent">Know Where to Get Help.</span>
+                </h1>
+                <p class="hero-lead">
+                    Simple, reliable legal awareness for everyone in India. Understand your basic rights,
+                    learn how to file complaints, and find official free legal-aid services near you.
+                </p>
+
+                <!-- Hero search -->
+                <form class="hero-search" id="heroSearchForm" role="search" aria-label="Search legal information">
+                    <div class="hero-search-field">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <label for="heroSearchInput" class="sr-only">What legal information are you looking for?</label>
+                        <input type="text" id="heroSearchInput" class="hero-search-input"
+                               placeholder="What legal information are you looking for?" autocomplete="off">
+                    </div>
+                    <div class="hero-search-select-wrap">
+                        <label for="heroCategorySelect" class="sr-only">Category</label>
+                        <select id="heroCategorySelect" class="hero-search-select">
+                            <option value="All">All categories</option>
+                            <option th:each="cat : ${categories}" th:value="${cat}" th:text="${cat}">Category</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary hero-search-btn">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Search
+                    </button>
+                </form>
+                <p class="hero-search-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Searches this website's content. Not AI. Try: "fundamental rights", "free legal aid", "consumer rights".</p>
+
+                <div class="hero-actions">
+                    <a th:href="@{/rights}" class="btn btn-primary">
+                        <i class="fa-solid fa-book-open" aria-hidden="true"></i> Explore Your Rights
+                    </a>
+                    <a th:href="@{/legal-aid}" class="btn btn-outline-light">
+                        <i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Find Free Legal Aid
+                    </a>
+                </div>
+
+                <div class="hero-trust">
+                    <div class="trust-item"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Based on official sources</div>
+                    <div class="trust-item"><i class="fa-solid fa-language" aria-hidden="true"></i> Simple English</div>
+                    <div class="trust-item"><i class="fa-solid fa-indian-rupee-sign" aria-hidden="true"></i> Free to use</div>
+                </div>
+            </div>
+
+            <div class="hero-visual" aria-hidden="true">
+                <div class="hero-visual-card">
+                    <div class="hero-visual-icon">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+                    <div class="hero-visual-pill pill-1"><i class="fa-solid fa-shield-halved"></i> Know Your Rights</div>
+                    <div class="hero-visual-pill pill-2"><i class="fa-solid fa-gavel"></i> Free Legal Aid</div>
+                    <div class="hero-visual-pill pill-3"><i class="fa-solid fa-file-circle-check"></i> File Complaints</div>
+                    <div class="hero-visual-pill pill-4"><i class="fa-solid fa-people-group"></i> For Every Citizen</div>
+                    <div class="hero-visual-stat">
+                        <span class="hero-visual-stat-num">Free</span>
+                        <span class="hero-visual-stat-label">Legal aid for eligible citizens</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <a class="hero-scroll" href="#quickCategories" aria-label="Scroll to categories">
+            <span>Scroll</span>
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </a>
+    </section>
+
+    <!-- ==================== STATS ==================== -->
+    <section class="stats-strip" aria-label="Key facts">
+        <div class="container stats-grid">
+            <div class="stat-item reveal">
+                <div class="stat-icon"><i class="fa-solid fa-book-bookmark" aria-hidden="true"></i></div>
+                <div class="stat-number" data-target="9">0</div>
+                <div class="stat-label">Rights Topics Covered</div>
+            </div>
+            <div class="stat-item reveal">
+                <div class="stat-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></div>
+                <div class="stat-number" data-target="5">0</div>
+                <div class="stat-label">Complaint Guides</div>
+            </div>
+            <div class="stat-item reveal">
+                <div class="stat-icon"><i class="fa-solid fa-building-columns" aria-hidden="true"></i></div>
+                <div class="stat-number" data-target="6">0</div>
+                <div class="stat-label">Official Resources</div>
+            </div>
+            <div class="stat-item reveal">
+                <div class="stat-icon"><i class="fa-solid fa-people-group" aria-hidden="true"></i></div>
+                <div class="stat-number" data-target="1" data-suffix=" Goal">0</div>
+                <div class="stat-label">Awareness for Every Citizen</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== QUICK CATEGORIES ==================== -->
+    <section class="section" id="quickCategories" aria-labelledby="categoriesHeading">
+        <div class="container">
+            <div class="section-header section-header-center">
+                <p class="eyebrow"><span class="eyebrow-line"></span><span>Explore by Category</span><span class="eyebrow-line"></span></p>
+                <h2 class="section-title" id="categoriesHeading">What do you want to learn about?</h2>
+                <p class="section-subtitle">Pick a category to find clear, simple information about your rights and the help available to you.</p>
+            </div>
+
+            <div class="category-cards">
+                <a class="category-card reveal" th:href="@{/rights(category='Consumer')}">
+                    <div class="category-card-icon"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></div>
+                    <h3 class="category-card-title">Consumer Rights</h3>
+                    <p class="category-card-text">Know your rights when buying goods or services and how to raise a complaint.</p>
+                    <span class="card-link">Explore <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </a>
+                <a class="category-card reveal" th:href="@{/rights} + '?category=Women%27s'">
+                    <div class="category-card-icon"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i></div>
+                    <h3 class="category-card-title">Women's Rights</h3>
+                    <p class="category-card-text">Learn about protections, support services, and free legal aid for women.</p>
+                    <span class="card-link">Explore <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </a>
+                <a class="category-card reveal" th:href="@{/rights(category='Workers')}">
+                    <div class="category-card-icon"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></div>
+                    <h3 class="category-card-title">Labour &amp; Worker Rights</h3>
+                    <p class="category-card-text">Understand fair wages, workplace rights, and where to seek help.</p>
+                    <span class="card-link">Explore <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </a>
+                <a class="category-card reveal" th:href="@{/rights(category='Cybercrime')}">
+                    <div class="category-card-icon"><i class="fa-solid fa-shield-virus" aria-hidden="true"></i></div>
+                    <h3 class="category-card-title">Cybercrime</h3>
+                    <p class="category-card-text">Report online fraud, harassment, and cyber offences through official channels.</p>
+                    <span class="card-link">Explore <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </a>
+                <a class="category-card reveal" th:href="@{/rights(category='Fundamental')}">
+                    <div class="category-card-icon"><i class="fa-solid fa-landmark" aria-hidden="true"></i></div>
+                    <h3 class="category-card-title">Fundamental Rights</h3>
+                    <p class="category-card-text">The basic rights guaranteed by the Constitution of India, explained simply.</p>
+                    <span class="card-link">Explore <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== WHY LEGAL AWARENESS ==================== -->
+    <section class="section section-soft" aria-labelledby="whyHeading">
+        <div class="container split-layout">
+            <div class="split-content reveal">
+                <p class="eyebrow"><span class="eyebrow-line"></span><span>Why It Matters</span></p>
+                <h2 class="section-title" id="whyHeading">Why legal awareness matters</h2>
+                <p class="section-lead">
+                    Many people miss out on justice simply because they do not know their rights or where to go for help.
+                    Legal awareness gives you the confidence to act.
+                </p>
+                <ul class="check-list">
+                    <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span><strong>Protect yourself</strong> — understand the rights that protect you in everyday situations.</span></li>
+                    <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span><strong>Make informed choices</strong> — know the correct steps before filing a complaint or seeking help.</span></li>
+                    <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span><strong>Access free help</strong> — eligible citizens can get free legal aid through Legal Services Authorities.</span></li>
+                    <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span><strong>Support others</strong> — share reliable information with family and community.</span></li>
+                </ul>
+                <a th:href="@{/about}" class="btn btn-outline">Learn about this portal <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="split-visual reveal">
+                <div class="info-panel">
+                    <div class="info-panel-header">
+                        <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
+                        <span>Did you know?</span>
+                    </div>
+                    <div class="info-panel-body">
+                        <p class="info-panel-quote">"The Legal Services Authorities Act, 1987 was enacted to provide free and competent legal services to the weaker sections of society to ensure that opportunities for securing justice are not denied to any citizen."</p>
+                        <p class="info-panel-source">— Purpose reflected in the Legal Services Authorities Act, 1987 (see NALSA)</p>
+                        <a href="https://nalsa.gov.in/" target="_blank" rel="noopener noreferrer" class="info-panel-link">Visit NALSA official website <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    </div>
+                    <div class="info-panel-stats">
+                        <div class="mini-stat">
+                            <span class="mini-stat-num">NALSA</span>
+                            <span class="mini-stat-label">National Authority</span>
+                        </div>
+                        <div class="mini-stat">
+                            <span class="mini-stat-num">SLSA</span>
+                            <span class="mini-stat-label">State Level</span>
+                        </div>
+                        <div class="mini-stat">
+                            <span class="mini-stat-num">DLSA</span>
+                            <span class="mini-stat-label">District Level</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FEATURED TOPICS ==================== -->
+    <section class="section" aria-labelledby="featuredHeading">
+        <div class="container">
+            <div class="section-header-row">
+                <div>
+                    <p class="eyebrow"><span class="eyebrow-line"></span><span>Know Your Rights</span></p>
+                    <h2 class="section-title" id="featuredHeading">Featured rights topics</h2>
+                    <p class="section-subtitle">A few important topics to get you started. Each one is explained in simple language.</p>
+                </div>
+                <a th:href="@{/rights}" class="btn btn-outline hide-mobile">View all topics <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+
+            <div class="card-grid">
+                <article class="topic-card reveal" th:each="right : ${featuredRights}">
+                    <div class="topic-card-top">
+                        <span class="topic-icon"><i class="fa-solid" th:classappend="${right.icon}" aria-hidden="true"></i></span>
+                        <span class="badge" th:text="${right.category}">Category</span>
+                    </div>
+                    <h3 class="topic-card-title" th:text="${right.title}">Right title</h3>
+                    <p class="topic-card-text" th:text="${right.summary}">Summary</p>
+                    <div class="topic-card-footer">
+                        <a class="card-link" th:href="@{'/rights/' + ${right.id}}">
+                            Read more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+
+            <div class="section-cta-mobile">
+                <a th:href="@{/rights}" class="btn btn-outline">View all topics <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FREE LEGAL AID BANNER ==================== -->
+    <section class="section aid-banner" aria-labelledby="aidHeading">
+        <div class="container aid-banner-inner">
+            <div class="aid-banner-content reveal">
+                <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span><span>Free Legal Aid</span></p>
+                <h2 class="section-title light" id="aidHeading">Free legal help is available for eligible citizens</h2>
+                <p class="aid-banner-text">
+                    Under the Legal Services Authorities Act, 1987, eligible persons — including women, children,
+                    senior citizens, persons with disabilities, and others listed in the Act — may receive free legal services
+                    through Legal Services Authorities (NALSA, SLSA, DLSA, Taluk Committees).
+                </p>
+                <p class="aid-banner-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Eligibility is determined by the concerned Legal Services Authority. This portal does not decide eligibility.</p>
+                <div class="aid-banner-actions">
+                    <a th:href="@{/legal-aid}" class="btn btn-primary">Learn about Free Legal Aid</a>
+                    <a href="https://nalsa.gov.in/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">
+                        Visit NALSA <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="aid-banner-cards reveal">
+                <div class="aid-mini-card">
+                    <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+                    <div>
+                        <strong>Who may qualify?</strong>
+                        <span>Women, children, SC/ST, persons with disabilities, and others listed under the Act.</span>
+                    </div>
+                </div>
+                <div class="aid-mini-card">
+                    <i class="fa-solid fa-handshake-angle" aria-hidden="true"></i>
+                    <div>
+                        <strong>What support?</strong>
+                        <span>Legal advice, representation, and assistance as provided by Legal Services Authorities.</span>
+                    </div>
+                </div>
+                <div class="aid-mini-card">
+                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                    <div>
+                        <strong>Where to go?</strong>
+                        <span>Nearest DLSA / Taluk Legal Services Committee / State SLSA. Find via official websites.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== QUICK ACCESS ==================== -->
+    <section class="section section-soft" aria-labelledby="quickAccessHeading">
+        <div class="container">
+            <div class="section-header section-header-center">
+                <p class="eyebrow"><span class="eyebrow-line"></span><span>Quick Access</span><span class="eyebrow-line"></span></p>
+                <h2 class="section-title" id="quickAccessHeading">Get started in the right place</h2>
+                <p class="section-subtitle">Whether you want to learn, file a complaint, or test your knowledge — we have you covered.</p>
+            </div>
+            <div class="quick-access-grid">
+                <a class="quick-access-card reveal" th:href="@{/complaints}">
+                    <div class="quick-access-icon"><i class="fa-solid fa-file-circle-check" aria-hidden="true"></i></div>
+                    <div>
+                        <h3>Complaint Procedures</h3>
+                        <p>Step-by-step guides for consumer, women, labour, cyber, and general complaints.</p>
+                        <span class="card-link">See guides <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                    </div>
+                </a>
+                <a class="quick-access-card reveal" th:href="@{/quiz}">
+                    <div class="quick-access-icon"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></div>
+                    <div>
+                        <h3>Awareness Quiz</h3>
+                        <p>Test your legal awareness with a short quiz. Learn from explanations after every question.</p>
+                        <span class="card-link">Take the quiz <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                    </div>
+                </a>
+                <a class="quick-access-card reveal" th:href="@{/resources}">
+                    <div class="quick-access-icon"><i class="fa-solid fa-book" aria-hidden="true"></i></div>
+                    <div>
+                        <h3>Legal Resources</h3>
+                        <p>Official websites, guidelines, and forms from trusted government sources.</p>
+                        <span class="card-link">Browse resources <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== HELPLINES ==================== -->
+    <section class="section" aria-labelledby="helplineHeading">
+        <div class="container">
+            <div class="section-header-row">
+                <div>
+                    <p class="eyebrow"><span class="eyebrow-line"></span><span>Important Helplines</span></p>
+                    <h2 class="section-title" id="helplineHeading">Helplines you should know</h2>
+                    <p class="section-subtitle">Save these numbers. In an emergency, act immediately. <strong>Always verify numbers on official websites.</strong></p>
+                </div>
+            </div>
+            <div class="helpline-cards">
+                <a class="helpline-card reveal" href="tel:112">
+                    <div class="helpline-card-icon emergency"><i class="fa-solid fa-phone-volume" aria-hidden="true"></i></div>
+                    <div class="helpline-card-body">
+                        <div class="helpline-card-number">112</div>
+                        <div class="helpline-card-name">Emergency (All-in-One)</div>
+                        <div class="helpline-card-desc">Police, fire, ambulance and other emergency assistance.</div>
+                    </div>
+                    <span class="helpline-call">Call <i class="fa-solid fa-phone" aria-hidden="true"></i></span>
+                </a>
+                <a class="helpline-card reveal" href="tel:181">
+                    <div class="helpline-card-icon women"><i class="fa-solid fa-person-dress" aria-hidden="true"></i></div>
+                    <div class="helpline-card-body">
+                        <div class="helpline-card-number">181</div>
+                        <div class="helpline-card-name">Women Helpline</div>
+                        <div class="helpline-card-desc">Support for women in distress. Verify availability on official sources.</div>
+                    </div>
+                    <span class="helpline-call">Call <i class="fa-solid fa-phone" aria-hidden="true"></i></span>
+                </a>
+                <a class="helpline-card reveal" href="tel:1930">
+                    <div class="helpline-card-icon cyber"><i class="fa-solid fa-shield-virus" aria-hidden="true"></i></div>
+                    <div class="helpline-card-body">
+                        <div class="helpline-card-number">1930</div>
+                        <div class="helpline-card-name">Cyber Crime Helpline</div>
+                        <div class="helpline-card-desc">For reporting financial cyber fraud. Verify on cybercrime.gov.in.</div>
+                    </div>
+                    <span class="helpline-call">Call <i class="fa-solid fa-phone" aria-hidden="true"></i></span>
+                </a>
+                <a class="helpline-card reveal" href="tel:15100">
+                    <div class="helpline-card-icon legal"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></div>
+                    <div class="helpline-card-body">
+                        <div class="helpline-card-number">15100</div>
+                        <div class="helpline-card-name">NALSA Legal Aid</div>
+                        <div class="helpline-card-desc">Legal aid helpline (as listed by NALSA). Verify on nalsa.gov.in.</div>
+                    </div>
+                    <span class="helpline-call">Call <i class="fa-solid fa-phone" aria-hidden="true"></i></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== AWARENESS TIPS CAROUSEL ==================== -->
+    <section class="section section-soft" aria-labelledby="tipsHeading">
+        <div class="container">
+            <div class="section-header-row">
+                <div>
+                    <p class="eyebrow"><span class="eyebrow-line"></span><span>Awareness Tips</span></p>
+                    <h2 class="section-title" id="tipsHeading">Simple tips everyone should know</h2>
+                    <p class="section-subtitle">Practical reminders for everyday legal awareness.</p>
+                </div>
+                <div class="carousel-controls">
+                    <button class="icon-btn" id="tipsPrev" aria-label="Previous tip"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+                    <button class="icon-btn" id="tipsNext" aria-label="Next tip"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                </div>
+            </div>
+
+            <div class="tips-carousel" id="tipsCarousel" aria-live="polite">
+                <div class="tip-slide active">
+                    <div class="tip-card">
+                        <div class="tip-icon"><i class="fa-solid fa-file-invoice" aria-hidden="true"></i></div>
+                        <h3>Keep bills and receipts</h3>
+                        <p>Always keep invoices, receipts, and warranty cards for goods and services. They are important proof if you need to file a consumer complaint.</p>
+                    </div>
+                </div>
+                <div class="tip-slide">
+                    <div class="tip-card">
+                        <div class="tip-icon"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></div>
+                        <h3>Report cyber fraud quickly</h3>
+                        <p>If you lose money to an online scam, report it as soon as possible on <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a> and call 1930 (verify on official site). Quick reporting can help.</p>
+                    </div>
+                </div>
+                <div class="tip-slide">
+                    <div class="tip-card">
+                        <div class="tip-icon"><i class="fa-solid fa-id-card" aria-hidden="true"></i></div>
+                        <h3>Carry basic ID information</h3>
+                        <p>When seeking legal help or filing a complaint, having identity and address proof handy can make the process smoother. Check the specific requirements on the official portal.</p>
+                    </div>
+                </div>
+                <div class="tip-slide">
+                    <div class="tip-card">
+                        <div class="tip-icon"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i></div>
+                        <h3>Free legal aid exists</h3>
+                        <p>If you cannot afford a lawyer, you may be eligible for free legal aid through Legal Services Authorities. Visit <a href="https://nalsa.gov.in/" target="_blank" rel="noopener noreferrer">nalsa.gov.in</a> to learn more.</p>
+                    </div>
+                </div>
+                <div class="tip-slide">
+                    <div class="tip-card">
+                        <div class="tip-icon"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></div>
+                        <h3>In emergencies, call 112</h3>
+                        <p>For any emergency in India, dial 112. It connects you to police, fire, and ambulance services. Do not wait — act immediately.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-dots" id="tipsDots" aria-label="Tip navigation">
+                <button class="dot active" data-slide="0" aria-label="Tip 1"></button>
+                <button class="dot" data-slide="1" aria-label="Tip 2"></button>
+                <button class="dot" data-slide="2" aria-label="Tip 3"></button>
+                <button class="dot" data-slide="3" aria-label="Tip 4"></button>
+                <button class="dot" data-slide="4" aria-label="Tip 5"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== OFFICIAL RESOURCES PREVIEW ==================== -->
+    <section class="section" aria-labelledby="resourcesHeading">
+        <div class="container">
+            <div class="section-header-row">
+                <div>
+                    <p class="eyebrow"><span class="eyebrow-line"></span><span>Trusted Sources</span></p>
+                    <h2 class="section-title" id="resourcesHeading">Official resources</h2>
+                    <p class="section-subtitle">Use official government websites for the most accurate and up-to-date information.</p>
+                </div>
+                <a th:href="@{/resources}" class="btn btn-outline hide-mobile">All resources <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="resource-cards">
+                <article class="resource-card reveal" th:each="res : ${resources}">
+                    <div class="resource-card-top">
+                        <span class="resource-icon"><i class="fa-solid" th:classappend="${res.icon}" aria-hidden="true"></i></span>
+                        <span class="badge badge-outline" th:text="${res.typeBadge}">Link</span>
+                    </div>
+                    <h3 class="resource-card-title" th:text="${res.title}">Resource</h3>
+                    <p class="resource-card-text" th:text="${res.description}">Description</p>
+                    <a class="card-link" th:href="${res.url}" target="_blank" rel="noopener noreferrer">
+                        Visit official site <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                </article>
+            </div>
+            <div class="section-cta-mobile">
+                <a th:href="@{/resources}" class="btn btn-outline">All resources <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FAQ PREVIEW ==================== -->
+    <section class="section section-soft" aria-labelledby="faqPreviewHeading">
+        <div class="container faq-preview-layout">
+            <div class="faq-preview-intro reveal">
+                <p class="eyebrow"><span class="eyebrow-line"></span><span>Common Questions</span></p>
+                <h2 class="section-title" id="faqPreviewHeading">Frequently asked questions</h2>
+                <p class="section-subtitle">Quick answers to common questions about legal aid and your rights.</p>
+                <a th:href="@{/faq}" class="btn btn-outline">View all FAQs <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="accordion reveal" id="homeFaqAccordion">
+                <div class="accordion-item" th:each="faq, iter : ${faqs}">
+                    <button class="accordion-trigger" th:aria-expanded="${iter.index == 0} ? 'true' : 'false'"
+                            th:aria-controls="'home-faq-' + ${iter.index}" th:id="'home-faq-btn-' + ${iter.index}">
+                        <span th:text="${faq.question}">Question</span>
+                        <i class="fa-solid fa-chevron-down accordion-icon" aria-hidden="true"></i>
+                    </button>
+                    <div class="accordion-panel" th:id="'home-faq-' + ${iter.index}" th:aria-labelledby="'home-faq-btn-' + ${iter.index}"
+                         th:classappend="${iter.index == 0} ? 'open' : ''">
+                        <div class="accordion-panel-inner">
+                            <p th:text="${faq.answer}">Answer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FINAL CTA ==================== -->
+    <section class="cta-section" aria-labelledby="ctaHeading">
+        <div class="container cta-inner">
+            <div>
+                <h2 class="cta-title" id="ctaHeading">Not sure where to start?</h2>
+                <p class="cta-text">Search the portal, explore your rights, or learn how to get free legal aid. It's free and made for everyone.</p>
+            </div>
+            <div class="cta-actions">
+                <a th:href="@{/rights}" class="btn btn-primary">Know Your Rights</a>
+                <a th:href="@{/legal-aid}" class="btn btn-outline-light">Find Legal Aid</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<th:block th:replace="~{fragments/footer :: siteFooter}"></th:block>
+
+<!-- Global scripts -->
+<script th:src="@{/js/main.js}"></script>
+<script th:src="@{/js/search.js}"></script>
+<script th:src="@{/js/chatbot.js}"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<body>
+<!--
+  Shared footer. Includes disclaimer, quick links, helplines, contact note,
+  chatbot widget, back-to-top button, and global scripts.
+-->
+<footer th:fragment="siteFooter" class="site-footer" role="contentinfo">
+    <div class="footer-main">
+        <div class="container footer-grid">
+            <div class="footer-col footer-about">
+                <div class="footer-brand">
+                    <span class="brand-icon">
+                        <img th:src="@{/images/logo.svg}" src="/images/logo.svg" alt="Legal Aid logo" class="brand-logo" width="28" height="28" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';">
+                        <i class="fa-solid fa-scale-balanced brand-fallback-icon" aria-hidden="true" style="display:none;"></i>
+                    </span>
+                    <div>
+                        <div class="footer-brand-name">Legal Aid &amp; Rights Awareness Portal</div>
+                        <div class="footer-brand-sub">Know your rights. Find the right help.</div>
+                    </div>
+                </div>
+                <p class="footer-text">
+                    An information and awareness platform to help Indian citizens understand basic legal rights
+                    and find official free legal-aid resources in simple language.
+                </p>
+                <div class="footer-social-note">
+                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                    <span>For official updates, visit NALSA and State Legal Services Authority websites.</span>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3 class="footer-heading">Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a th:href="@{/}">Home</a></li>
+                    <li><a th:href="@{/rights}">Know Your Rights</a></li>
+                    <li><a th:href="@{/legal-aid}">Free Legal Aid</a></li>
+                    <li><a th:href="@{/complaints}">Complaint Procedures</a></li>
+                    <li><a th:href="@{/resources}">Legal Resources</a></li>
+                    <li><a th:href="@{/quiz}">Awareness Quiz</a></li>
+                    <li><a th:href="@{/faq}">FAQ</a></li>
+                    <li><a th:href="@{/about}">About &amp; Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3 class="footer-heading">Official Sources</h3>
+                <ul class="footer-links">
+                    <li><a href="https://nalsa.gov.in/" target="_blank" rel="noopener noreferrer">NALSA <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i></a></li>
+                    <li><a href="https://karnataka.nalsa.gov.in/" target="_blank" rel="noopener noreferrer">Karnataka SLSA <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i></a></li>
+                    <li><a href="https://www.indiacode.nic.in/" target="_blank" rel="noopener noreferrer">India Code <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i></a></li>
+                    <li><a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">Cybercrime Portal <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i></a></li>
+                    <li><a href="https://consumerhelpline.gov.in/" target="_blank" rel="noopener noreferrer">Consumer Helpline <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i></a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3 class="footer-heading">Important Helplines</h3>
+                <p class="footer-note-small"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Verify numbers on official websites.</p>
+                <ul class="helpline-list">
+                    <li>
+                        <span class="helpline-label">Emergency (All-in-One)</span>
+                        <a class="helpline-number" href="tel:112">112</a>
+                    </li>
+                    <li>
+                        <span class="helpline-label">Women Helpline</span>
+                        <a class="helpline-number" href="tel:181">181</a>
+                    </li>
+                    <li>
+                        <span class="helpline-label">Cyber Crime (Financial Fraud)</span>
+                        <a class="helpline-number" href="tel:1930">1930</a>
+                    </li>
+                    <li>
+                        <span class="helpline-label">NALSA Legal Aid</span>
+                        <a class="helpline-number" href="tel:15100">15100</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Disclaimer (required) -->
+    <div class="footer-disclaimer">
+        <div class="container disclaimer-inner">
+            <div class="disclaimer-icon"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i></div>
+            <p>
+                <strong>Disclaimer:</strong> This portal provides general legal information and awareness only.
+                It is <strong>not legal advice</strong>, not a substitute for a qualified lawyer, and not a government decision-making tool.
+                It does not connect users with lawyers and does not determine eligibility for legal aid.
+                For advice about your specific situation, contact a qualified advocate or an authorised Legal Services Authority.
+                Always verify details on official sources.
+            </p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="container footer-bottom-inner">
+            <p>&copy; 2026 Legal Aid &amp; Rights Awareness Portal. Built as an educational mini-project (AITM, Bhatkal).</p>
+            <p class="footer-bottom-links">
+                <a th:href="@{/about}">About</a>
+                <span aria-hidden="true">|</span>
+                <a th:href="@{/faq}">FAQ</a>
+                <span aria-hidden="true">|</span>
+                <a href="https://nalsa.gov.in/" target="_blank" rel="noopener noreferrer">NALSA Official</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Back to top -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- Chatbot widget (demo, rule-based) -->
+    <div class="chatbot" id="chatbot">
+        <button class="chatbot-toggle" id="chatbotToggle" aria-label="Open help assistant" aria-expanded="false" aria-controls="chatbotWindow">
+            <i class="fa-solid fa-comments" id="chatbotToggleIcon" aria-hidden="true"></i>
+            <span class="chatbot-toggle-label">Ask</span>
+        </button>
+
+        <div class="chatbot-window" id="chatbotWindow" aria-hidden="true" role="dialog" aria-label="Legal awareness assistant (demo)">
+            <div class="chatbot-header">
+                <div class="chatbot-header-info">
+                    <div class="chatbot-avatar"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></div>
+                    <div>
+                        <div class="chatbot-title">Legal Awareness Assistant</div>
+                        <div class="chatbot-status"><span class="status-dot"></span> Demo &bull; General info only</div>
+                    </div>
+                </div>
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <button class="chatbot-close" id="chatbotClear" aria-label="Clear chat" title="Clear chat">
+                        <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+                    </button>
+                    <button class="chatbot-close" id="chatbotClose" aria-label="Close assistant" title="Close">
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="chatbot-messages" id="chatbotMessages" aria-live="polite">
+                <!-- Messages injected by chatbot.js -->
+            </div>
+
+            <div class="chatbot-suggestions" id="chatbotSuggestions">
+                <button class="suggestion-btn" data-question="What is free legal aid?">What is free legal aid?</button>
+                <button class="suggestion-btn" data-question="What are fundamental rights?">What are fundamental rights?</button>
+                <button class="suggestion-btn" data-question="How do I file a consumer complaint?">Consumer complaint?</button>
+                <button class="suggestion-btn" data-question="How to contact legal aid in Karnataka?">Legal aid in Karnataka</button>
+            </div>
+
+            <div class="chatbot-disclaimer">
+                <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                <span>Demo assistant. General information only, not legal advice. Not connected to any AI.</span>
+            </div>
+
+            <form class="chatbot-input-area" id="chatbotForm" autocomplete="off">
+                <label for="chatbotInput" class="sr-only">Type your question</label>
+                <input type="text" id="chatbotInput" class="chatbot-input" placeholder="Type a question..." maxlength="300">
+                <button type="submit" class="chatbot-send" aria-label="Send message">
+                    <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast container -->
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+</footer>
+</body>
+</html>

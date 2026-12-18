@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Legal Aid & Rights Awareness Portal - Know your rights and find official free legal aid resources in India. General information only, not legal advice.">
+  <meta name="theme-color" content="#0B2545">
+  <title>Legal Aid & Rights Awareness Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer" />
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <link rel="alternate icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' x='6' font-size='48'%3E%E2%9A%96%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <style>
+    :root{
+      --navy:#0B2545;--navy-dark:#071a33;--navy-mid:#133a66;--gold:#C9A227;--gold-light:#e6c96a;--gold-soft:#fbf5df;
+      --offwhite:#F7F9FC;--white:#FFFFFF;--text:#2b3442;--muted:#5f6c7d;--border:#e3e8ef;--border-light:#edf1f5;
+      --danger:#c0392b;--success:#1f8f5f;--shadow-sm:0 2px 8px rgba(11,37,69,.06);--shadow:0 8px 28px rgba(11,37,69,.10);
+      --shadow-lg:0 16px 48px rgba(11,37,69,.14);--radius:14px;--radius-sm:8px;--radius-pill:999px;--transition:.25s ease;
+      --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--heading:'Playfair Display',Georgia,'Times New Roman',serif;
+      --max:1200px;
+    }
+    html[data-theme="dark"]{
+      --offwhite:#0f1722;--white:#151f2d;--text:#e3eaf3;--muted:#b3c0d1;--border:#2a3647;--border-light:#223042;
+      --shadow-sm:0 2px 8px rgba(0,0,0,.25);--shadow:0 8px 28px rgba(0,0,0,.3);--shadow-lg:0 16px 48px rgba(0,0,0,.35);
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;font-size:16px}
+    body{margin:0;font-family:var(--font);font-size:1rem;line-height:1.7;color:var(--text);background:var(--offwhite);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    img,svg{max-width:100%;display:block}
+    a{color:var(--navy-mid);text-decoration:none;transition:color var(--transition)}
+    a:hover{color:var(--gold)}
+    p,h1,h2,h3,h4,h5,h6{margin:0}
+    ul,ol{margin:0;padding:0;list-style:none}
+    button{font:inherit;color:inherit;background:none;border:none;padding:0;cursor:pointer}
+    input,select,textarea{font:inherit;color:inherit}
+    .container{width:min(100% - 48px,var(--max));margin-inline:auto}
+    .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap;border:0}
+    .skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;z-index:10000}
+    .skip-link:focus{position:fixed;left:16px;top:16px;width:auto;height:auto;padding:12px 20px;background:var(--gold);color:var(--navy);border-radius:var(--radius-sm);font-weight:700;z-index:10001}
+    .section{padding:72px 0}
+    .section-soft{background:#f0f4f9}
+    html[data-theme="dark"] .section-soft{background:#121b28}
+    .section-header{margin-bottom:36px}
+    .section-header-center{text-align:center;max-width:760px;margin-inline:auto;margin-bottom:40px}
+    .section-title{font-family:var(--heading);font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.2;color:var(--navy);margin-top:10px}
+    html[data-theme="dark"] .section-title{color:#f2f6fa}
+    .section-subtitle{margin-top:14px;color:var(--muted);font-size:1.02rem;line-height:1.85;max-width:760px}
+    .section-header-center .section-subtitle{margin-inline:auto}
+    .eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:.82rem;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#9a7a10}
+    html[data-theme="dark"] .eyebrow{color:var(--gold-light)}
+    .eyebrow-line{display:inline-block;width:28px;height:2px;background:var(--gold);border-radius:2px}
+    .mt-16{margin-top:16px}.mt-24{margin-top:24px}.mt-32{margin-top:32px}.mb-8{margin-bottom:8px}.mb-16{margin-bottom:16px}.mb-24{margin-bottom:24px}
+    .text-muted{color:var(--muted)}
+    .badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:var(--radius-pill);background:#eef3f8;color:var(--navy-mid);font-size:.75rem;font-weight:700;letter-spacing:.2px;white-space:nowrap}
+    html[data-theme="dark"] .badge{background:#1f2b3a;color:#d7e6f8}
+    .badge-outline{background:transparent;border:1px solid var(--border);color:var(--muted)}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:10px;font-weight:700;font-size:.95rem;border:1px solid transparent;transition:all var(--transition);cursor:pointer;white-space:nowrap;line-height:1.2}
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{background:var(--gold);color:#1a1a1a;border-color:var(--gold);box-shadow:0 4px 14px rgba(201,162,39,.25)}
+    .btn-primary:hover{background:#d8b23a;color:#111}
+    .btn-outline{background:transparent;color:var(--navy);border-color:#cfd8e3}
+    .btn-outline:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+    .btn-outline-light{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.35)}
+    .btn-outline-light:hover{background:#fff;color:var(--navy)}
+    .btn-secondary{background:#eef3f8;color:var(--navy);border-color:#dbe5f0}
+    .btn-secondary:hover{background:#e3ebf4}
+    html[data-theme="dark"] .btn-outline{color:#e8eef6;border-color:#3a4a5f}
+    html[data-theme="dark"] .btn-outline:hover{background:#e8eef6;color:#0f1722}
+    html[data-theme="dark"] .btn-secondary{background:#1a2636;color:#e6edf6;border-color:#2f3f55}
+    .btn-sm{padding:9px 16px;font-size:.86rem}
+    .card-link{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#9a7a10;font-size:.92rem;margin-top:auto}
+    .card-link:hover{gap:12px;color:#7f6510}
+    html[data-theme="dark"] .card-link{color:var(--gold-light)}
+    /* Topbar + Nav */
+    .site-header{position:sticky;top:0;z-index:500;background:#fff;box-shadow:0 2px 12px rgba(11,37,69,.06)}
+    html[data-theme="dark"] .site-header{background:#121b28}
+    .topbar{background:var(--navy);color:#dce7f5;font-size:.82rem;padding:8px 0}
+    .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .topbar-left{display:flex;align-items:center;gap:10px}
+    .topbar-left i{color:var(--gold)}
+    .topbar-right{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+    .accessibility-tools{display:flex;align-items:center;gap:6px}
+    .access-btn{min-width:34px;height:32px;padding:0 8px;border-radius:6px;border:1px solid rgba(255,255,255,.2);color:#e8f0fa;font-size:.78rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;transition:all var(--transition)}
+    .access-btn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35)}
+    .api-status{display:inline-flex;align-items:center;gap:8px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);font-size:.75rem}
+    .api-dot{width:8px;height:8px;border-radius:50%;background:#f0c14b;box-shadow:0 0 0 3px rgba(240,193,75,.15)}
+    .api-dot.ok{background:#53d08f;box-shadow:0 0 0 3px rgba(83,208,143,.15)}
+    .api-dot.err{background:#ff7b72;box-shadow:0 0 0 3px rgba(255,123,114,.15)}
+    .navbar{background:#fff;padding:0}
+    html[data-theme="dark"] .navbar{background:#121b28}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
+    .brand{display:inline-flex;align-items:center;gap:14px;text-decoration:none;color:inherit;flex-shrink:0}
+    .brand-icon{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--navy) 0%,#1a4470 100%);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.25rem;box-shadow:0 6px 16px rgba(11,37,69,.18);overflow:hidden}
+.brand-logo{width:28px;height:28px;display:block;object-fit:contain;flex-shrink:0}
+.brand-fallback-icon{line-height:1}
+    .brand-name{display:block;font-family:var(--heading);font-size:1.45rem;font-weight:700;color:var(--navy);line-height:1.1}
+    .brand-tagline{display:block;font-size:.72rem;font-weight:600;color:var(--muted);letter-spacing:.8px;text-transform:uppercase;margin-top:3px}
+    html[data-theme="dark"] .brand-name{color:#f0f4f8}
+    .nav-menu{display:flex;align-items:center;gap:20px;flex:1;justify-content:flex-end}
+    .nav-links{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+    .nav-links a{display:block;padding:10px 12px;font-size:.9rem;font-weight:600;color:#3f4d5f;border-radius:8px;transition:all var(--transition);cursor:pointer}
+    .nav-links a:hover{color:var(--navy);background:#f3f6fa}
+    .nav-links a.active{color:var(--navy);background:#f2f6fa;box-shadow:inset 0 -2px 0 var(--gold)}
+    html[data-theme="dark"] .nav-links a{color:#d7e2ef}
+    html[data-theme="dark"] .nav-links a:hover,html[data-theme="dark"] .nav-links a.active{background:#1a2636;color:#fff}
+    .nav-actions{display:flex;align-items:center;gap:10px;margin-left:8px}
+    .icon-btn{width:42px;height:42px;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--navy);display:inline-flex;align-items:center;justify-content:center;transition:all var(--transition)}
+    .icon-btn:hover{background:var(--navy);color:#fff;border-color:var(--navy);transform:translateY(-1px)}
+    html[data-theme="dark"] .icon-btn{background:#1a2636;color:#e3eaf3;border-color:#2e3c50}
+    .nav-toggle{display:none;width:46px;height:46px;border-radius:10px;border:1px solid var(--border);background:#fff;padding:10px;flex-direction:column;justify-content:center;gap:5px}
+    .nav-toggle span{display:block;height:2px;background:var(--navy);border-radius:2px;transition:all var(--transition)}
+    .nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .nav-toggle.open span:nth-child(2){opacity:0}
+    .nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#mainContent">Skip to main content</a>
+<header class="site-header" id="siteHeader">
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i><span>An awareness initiative for citizens of India</span></div>
+      <div class="topbar-right">
+        <div class="api-status" id="apiStatus" title="Backend connection status"><span class="api-dot" id="apiDot"></span><span id="apiStatusText">Connecting to backend...</span></div>
+        <div class="accessibility-tools">
+          <button class="access-btn" id="fontDecrease" aria-label="Decrease text size" title="Decrease text size">A-</button>
+          <button class="access-btn" id="fontReset" aria-label="Reset text size" title="Reset text size">A</button>
+          <button class="access-btn" id="fontIncrease" aria-label="Increase text size" title="Increase text size">A+</button>
+          <button class="access-btn" id="themeToggle" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle light/dark mode"><i class="fa-solid fa-moon" id="themeIcon" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <nav class="navbar" aria-label="Primary navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="#home" data-route="home" aria-label="Legal Aid Portal home">
+        <span class="brand-icon">
+          <img src="images/logo.svg" alt="Legal Aid logo" class="brand-logo" width="28" height="28" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';">
+          <i class="fa-solid fa-scale-balanced brand-fallback-icon" aria-hidden="true" style="display:none;"></i>
+        </span>
+        <span class="brand-text"><span class="brand-name">Legal Aid</span><span class="brand-tagline">Rights Awareness Portal</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="#home" data-route="home" class="active">Home</a></li>
+          <li><a href="#rights" data-route="rights">Know Your Rights</a></li>
+          <li><a href="#legal-aid" data-route="legal-aid">Free Legal Aid</a></li>
+          <li><a href="#complaints" data-route="complaints">Complaints</a></li>
+          <li><a href="#resources" data-route="resources">Resources</a></li>
+          <li><a href="#quiz" data-route="quiz">Quiz</a></li>
+          <li><a href="#faq" data-route="faq">FAQ</a></li>
+          <li><a href="#about" data-route="about">About</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="icon-btn" id="searchOpenBtn" aria-label="Open search" title="Search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+          <a class="btn btn-primary btn-sm" href="#legal-aid" data-route="legal-aid">Get Help</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <!-- Search overlay -->
+  <div class="search-overlay" id="searchOverlay" aria-hidden="true" role="dialog" aria-label="Site search">
+    <div class="search-overlay-inner">
+      <div class="search-overlay-header">
+        <div>
+          <h2 class="search-overlay-title"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Search the Portal</h2>
+          <p class="search-overlay-sub">Searches portal content (rights, legal aid, resources, FAQs). Uses backend when available.</p>
+        </div>
+        <button class="icon-btn close-search" id="searchCloseBtn" aria-label="Close search"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </div>
+      <div class="search-overlay-input-wrap">
+        <i class="fa-solid fa-magnifying-glass search-input-icon" aria-hidden="true"></i>
+        <input type="text" id="globalSearchInput" class="search-overlay-input" placeholder="Try: fundamental rights, free legal aid, consumer rights..." autocomplete="off" aria-label="Search website content">
+        <button class="btn btn-primary" id="globalSearchBtn">Search</button>
+      </div>
+      <div class="search-suggestions" id="searchSuggestions">
+        <span>Popular:</span>
+        <button class="suggestion-chip" data-query="fundamental rights">Fundamental rights</button>
+        <button class="suggestion-chip" data-query="free legal aid">Free legal aid</button>
+        <button class="suggestion-chip" data-query="consumer rights">Consumer rights</button>
+        <button class="suggestion-chip" data-query="cybercrime">Cybercrime</button>
+        <button class="suggestion-chip" data-query="legal help Karnataka">Legal help Karnataka</button>
+      </div>
+      <div id="globalSearchResults" class="search-results" aria-live="polite">
+        <div class="search-empty"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><strong>Search the portal</strong><p>Type a topic like "fundamental rights", "consumer complaint", or "legal help Karnataka".</p></div>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="mainContent">
+  <!-- ==================== HOME ==================== -->
+  <section id="page-home" class="page-view">
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-bg-shape hero-bg-shape-1"></div>
+      <div class="hero-bg-shape hero-bg-shape-2"></div>
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <p class="eyebrow hero-eyebrow"><span class="eyebrow-line"></span><span>Free &bull; Trusted &bull; For Every Citizen</span></p>
+          <h1 class="hero-title">Know Your Rights.<span class="hero-title-accent">Know Where to Get Help.</span></h1>
+          <p class="hero-lead">Simple, reliable legal awareness for everyone in India. Understand your basic rights, learn how to file complaints, and find official free legal-aid services near you.</p>
+          <form class="hero-search" id="heroSearchForm" role="search" aria-label="Search legal information">
+            <div class="hero-search-field">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <label for="heroSearchInput" class="sr-only">What legal information are you looking for?</label>
+              <input type="text" id="heroSearchInput" class="hero-search-input" placeholder="What legal information are you looking for?" autocomplete="off">
+            </div>
+            <div class="hero-search-select-wrap">
+              <label for="heroCategorySelect" class="sr-only">Category</label>
+              <select id="heroCategorySelect" class="hero-search-select">
+                <option value="All">All categories</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary hero-search-btn"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Search</button>
+          </form>
+          <p class="hero-search-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Searches portal content. No AI. Try: "fundamental rights", "free legal aid", "consumer rights".</p>
+          <div class="hero-actions">
+            <a href="#rights" data-route="rights" class="btn btn-primary"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Explore Your Rights</a>
+            <a href="#legal-aid" data-route="legal-aid" class="btn btn-outline-light"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Find Free Legal Aid</a>
+          </div>
+          <div class="hero-trust">
+            <div class="trust-item"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Based on official sources</div>
+            <div class="trust-item"><i class="fa-solid fa-language" aria-hidden="true"></i> Simple English</div>
+            <div class="trust-item"><i class="fa-solid fa-indian-rupee-sign" aria-hidden="true"></i> Free to use</div>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-visual-card">
+            <div class="hero-visual-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+            <div class="hero-visual-pill pill-1"><i class="fa-solid fa-shield-halved"></i> Know Your Rights</div>
+            <div class="hero-visual-pill pill-2"><i class="fa-solid fa-gavel"></i> Free Legal Aid</div>
+            <div class="hero-visual-pill pill-3"><i class="fa-solid fa-file-circle-check"></i> File Complaints</div>
+            <div class="hero-visual-pill pill-4"><i class="fa-solid fa-people-group"></i> For Every Citizen</div>
+            <div class="hero-visual-stat"><span class="hero-visual-stat-num">Free</span><span class="hero-visual-stat-label">Legal aid for eligible citizens</span></div>
+          </div>
+        </div>
+      </div>
+      <a class="hero-scroll" href="#quickCategories" data-scroll="#quickCategories" aria-label="Scroll to categories"><span>Scroll</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a>
+    </section>
+
+    <section class="stats-strip" aria-label="Key facts">
+      <div class="container stats-grid">
+        <div class="stat-item reveal"><div class="stat-icon"><i class="fa-solid fa-book-bookmark" aria-hidden="true"></i></div><div class="stat-number" data-target="9">0</div><div class="stat-label">Rights Topics Covered</div></div>
+        <div class="stat-item reveal"><div class="stat-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></div><div class="stat-number" data-target="5">0</div><div class="stat-label">Complaint Guides</div></div>
+        <div class="stat-item reveal"><div class="stat-icon"><i class="fa-solid fa-building-columns" aria-hidden="true"></i></div><div class="stat-number" data-target="12">0</div><div class="stat-label">Official Resources</div></div>
+        <div class="stat-item reveal"><div class="stat-icon"><i class="fa-solid fa-people-group" aria-hidden="true"></i></div><div class="stat-number" data-target="1" data-suffix=" Goal">0</div><div class="stat-label">Awareness for Every Citizen</div></div>
+      </div>
+    </section>
+
+    <section class="section" id="quickCategories" aria-labelledby="categoriesHeading">
+      <div class="container">
+        <div class="section-header section-header-center">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span>Explore by Category</span><span class="eyebrow-line"></span></p>
+          <h2 class="section-title" id="categoriesHeading">What do you want to learn about?</h2>
+          <p class="section-subtitle">Choose a category to explore rights, protections, and practical guidance written in simple language.</p>
+        </div>
+        <div class="category-grid">
+          <a class="category-card reveal" href="#rights" data-route="rights" data-category="Fundamental"><div class="category-icon"><i class="fa-solid fa-landmark" aria-hidden="true"></i></div><h3>Fundamental Rights</h3><p>Equality, life, liberty, and basic constitutional protections.</p><span class="category-link">Explore <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a>
+          <a class="category-card reveal" href="#rights" data-route="rights" data-category="Consumer"><div class="category-icon"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></div><h3>Consumer Rights</h3><p>Fair treatment, honest information, and complaint options.</p><span class="category-link">Explore <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a>
+          <a class="category-card reveal" href="#rights" data-route="rights" data-category="Women's"><div class="category-icon"><i class="fa-solid fa-person-dress" aria-hidden="true"></i></div><h3>Women's Rights</h3><p>Legal protections, safety, and free legal aid support.</p><span class="category-link">Explore <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a>
+          <a class="category-card reveal" href="#rights" data-route="rights" data-category="Children's"><div class="category-icon"><i class="fa-solid fa-children" aria-hidden="true"></i></div><h3>Children's Rights</h3><p>Education, protection, and child-focused legal awareness.</p><span class="category-link">Explore <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a>
+          <a class="category-card reveal" href="#rights" data-route="rights" data-category="Senior Citizens"><div class="category-icon"><i class="fa-solid fa-person-cane" aria-hidden="true"></i></div><h3>Senior Citizens</h3><p>Maintenance, welfare, and support for older persons.</p><span class="category-link">Explore <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a>
+          <a class="category-card reveal" href="#rights" data-route="rights" data-category="Workers"><div class="category-icon"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></div><h3>Worker Rights</h3><p>Wages, workplace protections, and where to seek help.</p><span class="category-link">Explore <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a>
+          <a class="category-card reveal" href="#rights" data-route="rights" data-category="Police & Legal Procedure"><div class="category-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div><h3>Police &amp; Legal Process</h3><p>Basic procedures, rights during arrest, and next steps.</p><span class="category-link">Explore <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a>
+          <a class="category-card reveal" href="#rights" data-route="rights" data-category="Cybercrime"><div class="category-icon"><i class="fa-solid fa-laptop-file" aria-hidden="true"></i></div><h3>Cybercrime</h3><p>Online fraud, reporting steps, and digital safety basics.</p><span class="category-link">Explore <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a>
+        </div>
+      </div>
+    </section>
+    <section class="section section-soft" aria-labelledby="featuredHeading">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span><span>Know Your Rights</span></p>
+            <h2 class="section-title" id="featuredHeading">Start with the basics</h2>
+            <p class="section-subtitle">A few important rights explained simply. Open a topic to learn what it means, why it matters, and where to check the official source.</p>
+          </div>
+          <a href="#rights" data-route="rights" class="btn btn-outline">View all rights <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="card-grid" id="homeFeaturedRights">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="situationsHeading">
+      <div class="container">
+        <div class="section-header section-header-center">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span>Real-Life Help</span><span class="eyebrow-line"></span></p>
+          <h2 class="section-title" id="situationsHeading">Common situations people face</h2>
+          <p class="section-subtitle">Not sure where to start? Pick a situation to see the right page and practical next steps.</p>
+        </div>
+        <div class="situation-grid">
+          <button class="situation-card reveal" data-situation="consumer"><div class="situation-icon"><i class="fa-solid fa-receipt" aria-hidden="true"></i></div><h3>I was cheated as a consumer</h3><p>Know your consumer rights and learn how to file a complaint.</p><span class="category-link">Get guidance <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></button>
+          <button class="situation-card reveal" data-situation="wages"><div class="situation-icon"><i class="fa-solid fa-sack-xmark" aria-hidden="true"></i></div><h3>I was not paid my wages</h3><p>Understand basic worker protections and complaint steps.</p><span class="category-link">Get guidance <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></button>
+          <button class="situation-card reveal" data-situation="harassment"><div class="situation-icon"><i class="fa-solid fa-hand" aria-hidden="true"></i></div><h3>I faced harassment or violence</h3><p>Find support information and where to seek help safely.</p><span class="category-link">Get guidance <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></button>
+          <button class="situation-card reveal" data-situation="legal-aid"><div class="situation-icon"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></div><h3>I need free legal help</h3><p>Learn who may qualify and how to contact legal services authorities.</p><span class="category-link">Get guidance <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" aria-labelledby="legalAidHeading">
+      <div class="container split-layout">
+        <div class="split-content reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span>Free Legal Aid</span></p>
+          <h2 class="section-title" id="legalAidHeading">Free legal aid is a right for those who qualify</h2>
+          <p class="section-lead">Legal Services Authorities in India provide free legal services to eligible persons under the Legal Services Authorities Act, 1987. This portal helps you understand the basics and find official contacts.</p>
+          <ul class="check-list">
+            <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span>Learn what free legal aid means in simple words.</span></li>
+            <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span>See common eligibility categories (as listed in the Act).</span></li>
+            <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span>Find NALSA / SLSA / DLSA contact information from official sources.</span></li>
+            <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span>Use the help directory to locate support in your area (sample data).</span></li>
+          </ul>
+          <div class="inline-actions">
+            <a href="#legal-aid" data-route="legal-aid" class="btn btn-primary">Find Legal Aid</a>
+            <a href="#faq" data-route="faq" class="btn btn-secondary">Read FAQ</a>
+          </div>
+          <p class="small-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> This portal does not decide eligibility. The Legal Services Authority makes the final decision under the law.</p>
+        </div>
+        <div class="split-visual reveal">
+          <div class="info-panel">
+            <div class="info-panel-header"><div class="info-panel-icon"><i class="fa-solid fa-route" aria-hidden="true"></i></div><div><h3>How it works</h3><p>Simple steps to get started</p></div></div>
+            <ol class="step-list">
+              <li class="step-list-item"><span class="step-num">1</span><div><strong>Check eligibility</strong><p>See the categories listed under the Legal Services Authorities Act.</p></div></li>
+              <li class="step-list-item"><span class="step-num">2</span><div><strong>Collect basic documents</strong><p>Keep ID/address proof and any papers related to your issue.</p></div></li>
+              <li class="step-list-item"><span class="step-num">3</span><div><strong>Contact the nearest authority</strong><p>Reach out to DLSA/SLSA through official contact details.</p></div></li>
+              <li class="step-list-item"><span class="step-num">4</span><div><strong>Get guidance</strong><p>The authority will guide you on the next steps as per rules.</p></div></li>
+            </ol>
+            <a class="panel-link" href="https://nalsa.gov.in/" target="_blank" rel="noopener noreferrer">Visit official NALSA website <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="resourcesHeading">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span><span>Trusted Resources</span></p>
+            <h2 class="section-title" id="resourcesHeading">Official websites &amp; resources</h2>
+            <p class="section-subtitle">Use official government sources for accurate information, forms, and contact details.</p>
+          </div>
+          <a href="#resources" data-route="resources" class="btn btn-outline">All resources <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="resource-grid" id="homeResources">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" aria-labelledby="quizHeading">
+      <div class="container quiz-cta reveal">
+        <div class="quiz-cta-content">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span>Legal Awareness Quiz</span></p>
+          <h2 class="section-title" id="quizHeading">Test your legal awareness</h2>
+          <p class="section-subtitle">Take a short quiz on basic rights and legal aid. Learn with simple explanations after each question. No sign-up needed.</p>
+          <div class="quiz-cta-meta">
+            <span><i class="fa-solid fa-circle-question" aria-hidden="true"></i> 25 Questions (category-wise)</span>
+            <span><i class="fa-solid fa-clock" aria-hidden="true"></i> 30s per question</span>
+            <span><i class="fa-solid fa-trophy" aria-hidden="true"></i> Score &amp; badge</span>
+          </div>
+          <a href="#quiz" data-route="quiz" class="btn btn-primary"><i class="fa-solid fa-play" aria-hidden="true"></i> Start Quiz</a>
+        </div>
+        <div class="quiz-cta-visual" aria-hidden="true">
+          <div class="quiz-visual-card">
+            <div class="quiz-visual-top"><span class="quiz-visual-badge">Sample question</span><span class="quiz-visual-timer"><i class="fa-regular fa-clock"></i> 00:30</span></div>
+            <p class="quiz-visual-question">Which Article protects the Right to Life and Personal Liberty?</p>
+            <div class="quiz-visual-options">
+              <span class="quiz-visual-option">Article 14</span>
+              <span class="quiz-visual-option">Article 19</span>
+              <span class="quiz-visual-option correct">Article 21</span>
+              <span class="quiz-visual-option">Article 32</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="didYouKnowHeading">
+      <div class="container">
+        <div class="section-header section-header-center">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span>Did You Know?</span><span class="eyebrow-line"></span></p>
+          <h2 class="section-title" id="didYouKnowHeading">Quick legal awareness facts</h2>
+          <p class="section-subtitle">Short facts to help you remember important rights and services. (General information only.)</p>
+        </div>
+        <div class="tips-carousel" id="tipsCarousel">
+          <div class="tip-slide active"><div class="tip-icon"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></div><p class="tip-text">Free legal aid is available to eligible persons under the <strong>Legal Services Authorities Act, 1987</strong>.</p><span class="tip-source">Source: NALSA / Legal Services Authorities Act</span></div>
+          <div class="tip-slide"><div class="tip-icon"><i class="fa-solid fa-shield-heart" aria-hidden="true"></i></div><p class="tip-text">The <strong>Right to Life and Personal Liberty</strong> is protected under Article 21 of the Constitution of India.</p><span class="tip-source">Source: Constitution of India (Article 21)</span></div>
+          <div class="tip-slide"><div class="tip-icon"><i class="fa-solid fa-laptop" aria-hidden="true"></i></div><p class="tip-text">You can report cybercrime online through the <strong>National Cyber Crime Reporting Portal</strong>.</p><span class="tip-source">Source: cybercrime.gov.in</span></div>
+          <div class="tip-slide"><div class="tip-icon"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></div><p class="tip-text">Consumers can seek help for unfair trade practices under the <strong>Consumer Protection Act, 2019</strong>.</p><span class="tip-source">Source: India Code / Consumer Affairs</span></div>
+          <div class="tip-slide"><div class="tip-icon"><i class="fa-solid fa-children" aria-hidden="true"></i></div><p class="tip-text">Children aged <strong>6 to 14 years</strong> have the right to free and compulsory elementary education.</p><span class="tip-source">Source: Article 21A / RTE Act</span></div>
+        </div>
+        <div class="tips-controls">
+          <button class="icon-btn" id="tipsPrev" aria-label="Previous fact"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+          <div class="tips-dots" id="tipsDots" aria-label="Slide indicators">
+            <button class="dot active" data-slide="0" aria-label="Fact 1"></button>
+            <button class="dot" data-slide="1" aria-label="Fact 2"></button>
+            <button class="dot" data-slide="2" aria-label="Fact 3"></button>
+            <button class="dot" data-slide="3" aria-label="Fact 4"></button>
+            <button class="dot" data-slide="4" aria-label="Fact 5"></button>
+          </div>
+          <button class="icon-btn" id="tipsNext" aria-label="Next fact"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" aria-labelledby="faqHomeHeading">
+      <div class="container faq-layout">
+        <div class="faq-layout-main">
+          <div class="section-header">
+            <p class="eyebrow"><span class="eyebrow-line"></span><span>Common Questions</span></p>
+            <h2 class="section-title" id="faqHomeHeading">Frequently asked questions</h2>
+            <p class="section-subtitle">Quick answers to common questions about legal aid and using this portal.</p>
+          </div>
+          <div class="accordion" id="homeFaqAccordion">
+            <!-- Filled by JS -->
+          </div>
+          <a href="#faq" data-route="faq" class="btn btn-outline mt-24">View all FAQs <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <aside class="faq-aside" aria-label="Help contacts">
+          <div class="aside-card">
+            <h3><i class="fa-solid fa-headset" aria-hidden="true"></i> Need help now?</h3>
+            <p class="aside-muted">If you are in danger or facing an emergency, contact emergency services immediately.</p>
+            <div class="aside-helpline"><span>Emergency</span><a href="tel:112">112</a></div>
+            <div class="aside-helpline"><span>Women Helpline</span><a href="tel:181">181</a></div>
+            <div class="aside-helpline"><span>Cyber Crime</span><a href="tel:1930">1930</a></div>
+            <div class="aside-helpline"><span>NALSA Legal Aid</span><a href="tel:15100">15100</a></div>
+            <p class="aside-note"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Helpline availability may vary. Verify on official websites.</p>
+          </div>
+          <div class="aside-card aside-card-soft">
+            <h3><i class="fa-solid fa-language" aria-hidden="true"></i> Language support</h3>
+            <p class="aside-muted">A language toggle (English / ಕನ್ನಡ / हिन्दी) is planned as a demo UI. Full translation can be added in a future version.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="cta-band" aria-label="Call to action">
+      <div class="container cta-band-inner">
+        <div>
+          <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span><span>Take the next step</span></p>
+          <h2 class="cta-band-title">You deserve to know your rights.</h2>
+          <p class="cta-band-text">Start learning in simple language and find official legal-aid resources you can trust.</p>
+        </div>
+        <div class="cta-band-actions">
+          <a href="#rights" data-route="rights" class="btn btn-primary">Know Your Rights</a>
+          <a href="#legal-aid" data-route="legal-aid" class="btn btn-outline-light">Find Legal Aid Near Me</a>
+        </div>
+      </div>
+    </section>
+  </section>
+  <!-- ==================== RIGHTS ==================== -->
+  <section id="page-rights" class="page-view" style="display:none;">
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <p class="eyebrow"><span class="eyebrow-line"></span><span>Know Your Rights</span></p>
+        <h1 class="page-hero-title">Understand your rights in simple language</h1>
+        <p class="page-hero-text">Explore key legal rights and protections in India. Each topic is written for awareness, with links to official sources so you can verify and learn more.</p>
+        <div class="page-hero-meta">
+          <span class="meta-pill"><i class="fa-solid fa-book-open" aria-hidden="true"></i> <span id="rightsCountMeta">0 topics</span></span>
+          <span class="meta-pill"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Official sources linked</span>
+          <span class="meta-pill"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> General information only</span>
+        </div>
+      </div>
+    </section>
+    <div class="breadcrumb-bar"><div class="container"><nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="#home" data-route="home">Home</a></li><li class="current" aria-current="page">Know Your Rights</li></ol></nav></div></div>
+    <section class="section">
+      <div class="container rights-layout">
+        <aside class="sidebar" aria-label="Filters">
+          <div class="sidebar-card">
+            <h2 class="sidebar-title"><i class="fa-solid fa-filter" aria-hidden="true"></i> Filter by category</h2>
+            <div class="category-list" id="rightsCategoryList">
+              <button type="button" class="category-filter active" data-category="All">All categories</button>
+            </div>
+          </div>
+          <div class="sidebar-card">
+            <h2 class="sidebar-title"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Search topics</h2>
+            <label for="rightsSearch" class="sr-only">Search rights topics</label>
+            <input type="text" id="rightsSearch" class="filter-input" placeholder="e.g. consumer, education...">
+            <p class="sidebar-note mt-16"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Searches title, category, and summary.</p>
+          </div>
+          <div class="sidebar-card">
+            <h2 class="sidebar-title"><i class="fa-solid fa-link" aria-hidden="true"></i> Official source</h2>
+            <p class="sidebar-note">For authentic legal text, visit <a href="https://www.indiacode.nic.in/" target="_blank" rel="noopener noreferrer">India Code</a>. For legal aid, visit <a href="https://nalsa.gov.in/" target="_blank" rel="noopener noreferrer">NALSA</a>.</p>
+          </div>
+        </aside>
+        <div class="rights-content">
+          <div class="results-bar">
+            <p class="results-count"><strong id="rightsCount">0</strong> topic(s) found</p>
+            <button type="button" class="btn btn-secondary btn-sm" id="clearRightsFilters"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Clear filters</button>
+          </div>
+          <div class="rights-grid" id="rightsGrid"></div>
+          <div class="no-results" id="rightsNoResults" style="display:none;">
+            <i class="fa-regular fa-face-frown" aria-hidden="true"></i>
+            <h3>No topics match your search</h3>
+            <p>Try a different keyword or clear the filters.</p>
+            <button type="button" class="btn btn-outline mt-16" id="noResultsClear">Clear filters</button>
+          </div>
+          <div class="disclaimer-inline mt-24"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><p><strong>Note:</strong> These summaries are for general awareness only and are not legal advice. For the exact legal text, refer to the official source linked on each topic.</p></div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ==================== RIGHT DETAIL (modal-like page section) ==================== -->
+  <section id="page-right-detail" class="page-view" style="display:none;">
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <p class="eyebrow"><span class="eyebrow-line"></span><span id="detailCategory">Category</span></p>
+        <h1 class="page-hero-title" id="detailTitle">Right Title</h1>
+        <p class="page-hero-text" id="detailSummary">Summary</p>
+        <div class="page-hero-meta">
+          <span class="meta-pill"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> <span id="detailCategoryPill">Category</span></span>
+          <span class="meta-pill"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Official source linked</span>
+        </div>
+      </div>
+    </section>
+    <div class="breadcrumb-bar"><div class="container"><nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="#home" data-route="home">Home</a></li><li><a href="#rights" data-route="rights">Know Your Rights</a></li><li class="current" aria-current="page" id="detailBreadcrumb">Right</li></ol></nav></div></div>
+    <section class="section">
+      <div class="container detail-layout">
+        <div class="detail-main">
+          <div class="detail-card" id="detailCard">
+            <div class="detail-meta"><span class="badge" id="detailBadge">Category</span><span class="badge badge-outline"><i class="fa-solid fa-book" aria-hidden="true"></i>&nbsp; Awareness topic</span></div>
+            <section class="detail-section"><h2>What is this right?</h2><p id="detailWhat"></p></section>
+            <section class="detail-section"><h2>Why it matters</h2><p id="detailWhy"></p></section>
+            <section class="detail-section"><h2>Simple explanation</h2><div class="callout callout-gold"><p id="detailSimple"></p></div></section>
+            <section class="detail-section"><h2>Who is protected / who can benefit?</h2><p id="detailWho"></p></section>
+            <section class="detail-section"><h2>Relevant law / article (for reference)</h2><p id="detailLaw"></p><p class="muted-note mt-16"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Legal references are shared for awareness. For the exact and updated text, always check the official source.</p></section>
+            <section class="detail-section"><h2>Example scenario</h2><div class="callout"><p id="detailExample"></p></div></section>
+            <section class="detail-section"><h2>What you can do</h2><p id="detailDo"></p></section>
+            <section class="detail-section"><h2>Official source</h2><p><a id="detailSource" href="#" target="_blank" rel="noopener noreferrer" class="external-link"></a></p></section>
+            <div class="detail-actions no-print">
+              <button type="button" class="btn btn-secondary" id="printDetailBtn"><i class="fa-solid fa-print" aria-hidden="true"></i> Print / Save as PDF</button>
+              <button type="button" class="btn btn-secondary" id="shareDetailBtn"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share</button>
+              <a href="#rights" data-route="rights" class="btn btn-outline"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to all rights</a>
+            </div>
+          </div>
+        </div>
+        <aside class="detail-aside">
+          <div class="aside-card"><h3><i class="fa-solid fa-link" aria-hidden="true"></i> Quick actions</h3><div class="aside-links"><a href="#legal-aid" data-route="legal-aid"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Find free legal aid</a><a href="#complaints" data-route="complaints"><i class="fa-solid fa-file-circle-check" aria-hidden="true"></i> Complaint procedures</a><a href="#resources" data-route="resources"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Official resources</a></div></div>
+          <div class="aside-card"><h3><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Need urgent help?</h3><p class="muted-note">If you are in danger, call <strong>112</strong> (Emergency). For cyber financial fraud, call <strong>1930</strong> (verify on official portal). This portal is not an emergency service.</p></div>
+          <div class="aside-card"><h3><i class="fa-solid fa-book-bookmark" aria-hidden="true"></i> Related topics</h3><div id="relatedRights" class="related-links"></div></div>
+        </aside>
+      </div>
+    </section>
+  </section>
+  <style>
+    /* Hero */
+    .hero{position:relative;background:linear-gradient(135deg,var(--navy-dark) 0%,var(--navy) 45%,#16406f 100%);color:#fff;padding:58px 0 34px;overflow:hidden}
+    .hero-bg-shape{position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none}
+    .hero-bg-shape-1{width:420px;height:420px;right:-80px;top:-120px;background:radial-gradient(circle,rgba(201,162,39,.28) 0%,rgba(201,162,39,0) 70%)}
+    .hero-bg-shape-2{width:260px;height:260px;left:10%;bottom:-80px;background:radial-gradient(circle,rgba(255,255,255,.12) 0%,rgba(255,255,255,0) 72%)}
+    .hero-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;position:relative;z-index:2}
+    .hero-eyebrow{color:#f0d67a;margin-bottom:16px}
+    .hero-eyebrow .eyebrow-line{background:#f0d67a}
+    .hero-title{font-family:var(--heading);font-size:clamp(2rem,5vw,3.6rem);line-height:1.12;color:#fff;margin-bottom:18px;letter-spacing:-.5px}
+    .hero-title-accent{display:block;color:#f0d67a;margin-top:4px}
+    .hero-lead{font-size:1.06rem;line-height:1.9;color:#dbe7f5;max-width:700px;margin-bottom:24px}
+    .hero-search{display:flex;align-items:stretch;gap:10px;background:#fff;padding:8px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.18);max-width:760px;margin-bottom:12px}
+    .hero-search-field{flex:1;display:flex;align-items:center;gap:12px;padding:0 10px 0 14px;min-width:0}
+    .hero-search-field i{color:#7a8798}
+    .hero-search-input{width:100%;min-width:0;border:none;outline:none;padding:14px 0;font-size:.96rem;color:#243244;background:transparent}
+    .hero-search-input::placeholder{color:#7f8b9a}
+    .hero-search-select-wrap{min-width:180px}
+    .hero-search-select{width:100%;height:100%;min-height:48px;border:1px solid #dbe4ee;border-radius:10px;padding:10px 14px;background:#f8fafc;color:#2d3a4a;font-size:.9rem}
+    .hero-search-btn{padding-inline:24px}
+    .hero-search-note{font-size:.82rem;color:#c8d7ea;margin-bottom:22px;display:flex;align-items:flex-start;gap:8px}
+    .hero-search-note i{margin-top:3px;color:#f0d67a}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+    .hero-trust{display:flex;gap:18px 24px;flex-wrap:wrap}
+    .trust-item{display:flex;align-items:center;gap:10px;font-size:.88rem;color:#e6eef8;font-weight:500}
+    .trust-item i{color:#f0d67a}
+    .hero-visual{display:flex;justify-content:center;align-items:center;min-height:360px}
+    .hero-visual-card{position:relative;width:min(100%,420px);aspect-ratio:1/1;border-radius:30px;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.18);box-shadow:0 20px 60px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center}
+    .hero-visual-icon{width:150px;height:150px;border-radius:36px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:4.4rem;color:#f0d67a}
+    .hero-visual-pill{position:absolute;background:#fff;color:var(--navy);padding:10px 16px;border-radius:999px;font-size:.8rem;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.18);display:flex;align-items:center;gap:8px}
+    .hero-visual-pill i{color:#a07f12}
+    .pill-1{top:8%;left:-2%}.pill-2{top:18%;right:-4%}.pill-3{bottom:18%;left:-4%}.pill-4{bottom:8%;right:0}
+    .hero-visual-stat{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);background:var(--gold);color:#1a1a1a;padding:14px 22px;border-radius:14px;text-align:center;box-shadow:0 10px 24px rgba(0,0,0,.2);min-width:220px}
+    .hero-visual-stat-num{display:block;font-weight:800;font-size:1.1rem}
+    .hero-visual-stat-label{display:block;font-size:.75rem;font-weight:600;margin-top:2px}
+    .hero-scroll{display:flex;flex-direction:column;align-items:center;gap:6px;color:#d6e3f3;font-size:.78rem;font-weight:600;margin:28px auto 0;width:fit-content;opacity:.85}
+    .hero-scroll:hover{color:#fff}
+    /* Stats */
+    .stats-strip{background:#fff;padding:28px 0;border-bottom:1px solid var(--border);box-shadow:0 6px 18px rgba(11,37,69,.04)}
+    html[data-theme="dark"] .stats-strip{background:#121b28}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+    .stat-item{text-align:center;padding:10px 10px}
+    .stat-icon{width:48px;height:48px;margin:0 auto 10px;border-radius:14px;background:var(--gold-soft);color:#9a7a10;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+    html[data-theme="dark"] .stat-icon{background:#2a2414;color:var(--gold-light)}
+    .stat-number{font-family:var(--heading);font-size:2rem;font-weight:700;color:var(--navy);line-height:1.1}
+    html[data-theme="dark"] .stat-number{color:#f2f6fa}
+    .stat-label{margin-top:6px;color:var(--muted);font-size:.9rem;font-weight:500}
+    /* Category cards */
+    .category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+    .category-card{background:var(--white);padding:26px 22px;border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow-sm);transition:all var(--transition);display:flex;flex-direction:column;min-height:210px;cursor:pointer}
+    .category-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#d7c27a}
+    .category-icon{width:54px;height:54px;border-radius:14px;background:linear-gradient(180deg,#fff8dc,#f7efc8);color:#9a7a10;display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin-bottom:16px}
+    html[data-theme="dark"] .category-icon{background:#2a2414;color:var(--gold-light)}
+    .category-card h3{font-size:1.08rem;color:var(--navy);margin-bottom:8px;font-weight:700}
+    html[data-theme="dark"] .category-card h3{color:#f0f4f8}
+    .category-card p{color:var(--muted);font-size:.9rem;line-height:1.75;margin-bottom:14px;flex-grow:1}
+    .category-link{font-size:.86rem;font-weight:700;color:#9a7a10;display:inline-flex;align-items:center;gap:8px}
+    /* Cards */
+    .card-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+    .topic-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm);transition:all var(--transition);display:flex;flex-direction:column;min-height:250px}
+    .topic-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .topic-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
+    .topic-icon{width:52px;height:52px;border-radius:14px;background:#f3f7fb;color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+    html[data-theme="dark"] .topic-icon{background:#1e2a3a;color:#f0d67a}
+    .topic-card-title{font-size:1.12rem;line-height:1.45;color:var(--navy);margin-bottom:10px;font-weight:700}
+    html[data-theme="dark"] .topic-card-title{color:#f2f6fa}
+    .topic-card-text{color:var(--muted);font-size:.92rem;line-height:1.75;flex-grow:1}
+    .topic-card-footer{margin-top:18px}
+    /* Situations */
+    .situation-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+    .situation-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:24px;text-align:left;box-shadow:var(--shadow-sm);transition:all var(--transition);display:flex;flex-direction:column;min-height:220px}
+    .situation-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#d7c27a}
+    .situation-icon{width:52px;height:52px;border-radius:14px;background:#f7f1da;color:#9a7a10;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:16px}
+    .situation-card h3{font-size:1.05rem;color:var(--navy);margin-bottom:8px;line-height:1.45}
+    .situation-card p{color:var(--muted);font-size:.9rem;line-height:1.75;margin-bottom:14px;flex-grow:1}
+    html[data-theme="dark"] .situation-card h3{color:#f2f6fa}
+    /* Split / info panel */
+    .split-layout{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+    .section-lead{color:#4d5b6d;font-size:1rem;line-height:1.9;margin:16px 0 22px;max-width:680px}
+    html[data-theme="dark"] .section-lead{color:#c3cfdd}
+    .check-list{display:flex;flex-direction:column;gap:14px;margin-bottom:24px}
+    .check-list li{display:flex;gap:14px;align-items:flex-start;color:#3f4d5f;line-height:1.75}
+    html[data-theme="dark"] .check-list li{color:#d7e2ef}
+    .check-icon{width:24px;height:24px;color:#2f9e6a;flex-shrink:0;margin-top:2px}
+    .inline-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+    .small-note{font-size:.86rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start;line-height:1.75}
+    .small-note i{color:#9a7a10;margin-top:4px}
+    .info-panel,.aside-card,.content-card,.sidebar-card,.detail-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+    .info-panel{padding:28px}
+    .info-panel-header{display:flex;gap:16px;align-items:flex-start;margin-bottom:22px}
+    .info-panel-icon{width:52px;height:52px;border-radius:14px;background:var(--gold-soft);color:#9a7a10;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+    .info-panel-header h3{font-size:1.25rem;color:var(--navy);margin-bottom:4px}
+    .info-panel-header p{color:var(--muted);font-size:.9rem}
+    .step-list{display:flex;flex-direction:column;gap:18px;margin-bottom:22px}
+    .step-list-item{display:flex;gap:16px;align-items:flex-start}
+    .step-num{width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0}
+    .step-list-item strong{display:block;color:var(--navy);margin-bottom:3px}
+    .step-list-item p{color:var(--muted);font-size:.9rem;line-height:1.7}
+    html[data-theme="dark"] .step-list-item strong,.info-panel-header h3{color:#f2f6fa}
+    .panel-link{font-weight:700;color:#9a7a10;display:inline-flex;align-items:center;gap:8px;font-size:.92rem}
+  </style>
+  <!-- ==================== LEGAL AID ==================== -->
+  <section id="page-legal-aid" class="page-view" style="display:none;">
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <p class="eyebrow"><span class="eyebrow-line"></span><span>Free Legal Aid</span></p>
+        <h1 class="page-hero-title">Free legal help for eligible citizens</h1>
+        <p class="page-hero-text">Learn what free legal aid means, who may qualify under the law, and how to find the nearest Legal Services Authority through official sources.</p>
+        <div class="page-hero-meta">
+          <span class="meta-pill"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> NALSA / SLSA / DLSA</span>
+          <span class="meta-pill"><i class="fa-solid fa-indian-rupee-sign" aria-hidden="true"></i> Free for eligible persons</span>
+          <span class="meta-pill"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Eligibility decided by the Authority</span>
+        </div>
+      </div>
+    </section>
+    <div class="breadcrumb-bar"><div class="container"><nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="#home" data-route="home">Home</a></li><li class="current" aria-current="page">Free Legal Aid</li></ol></nav></div></div>
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span>Understanding Legal Aid</span></p>
+          <h2 class="section-title">What is free legal aid?</h2>
+          <p class="section-subtitle">Free legal aid means providing legal services at no cost to eligible persons so that access to justice is not denied because of financial or other disadvantages. In India, this is organised under the Legal Services Authorities Act, 1987.</p>
+        </div>
+        <div class="info-grid">
+          <div class="info-card reveal"><div class="info-card-icon"><i class="fa-solid fa-gavel" aria-hidden="true"></i></div><h3>Legal advice &amp; guidance</h3><p>Legal Services Authorities can provide legal advice and guidance on legal matters to eligible persons, as per the scheme and the Act.</p></div>
+          <div class="info-card reveal"><div class="info-card-icon"><i class="fa-solid fa-user-tie" aria-hidden="true"></i></div><h3>Legal representation</h3><p>Eligible persons may receive legal representation for proceedings, subject to the rules and decision of the concerned Legal Services Authority.</p></div>
+          <div class="info-card reveal"><div class="info-card-icon"><i class="fa-solid fa-people-group" aria-hidden="true"></i></div><h3>Awareness &amp; Lok Adalats</h3><p>Legal Services Authorities also conduct legal awareness programmes and organise Lok Adalats, among other functions under the Act.</p></div>
+        </div>
+        <div class="disclaimer-inline mt-24"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><p><strong>Important:</strong> This portal provides general information only. It does <strong>not</strong> decide eligibility for legal aid and does <strong>not</strong> connect users with lawyers. The concerned Legal Services Authority determines eligibility under the law.</p></div>
+      </div>
+    </section>
+    <section class="section section-soft">
+      <div class="container split-layout">
+        <div class="reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span>Who May Qualify</span></p>
+          <h2 class="section-title">Who can apply for free legal aid?</h2>
+          <p class="section-lead">Section 12 of the Legal Services Authorities Act, 1987 lists categories of persons who may be entitled to legal services. The concerned authority verifies eligibility.</p>
+          <ul class="check-list">
+            <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span>A member of a Scheduled Caste or Scheduled Tribe</span></li>
+            <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span>A victim of trafficking in human beings or <em>begar</em> (as referred to in Article 23 of the Constitution)</span></li>
+            <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span>A woman or a child</span></li>
+            <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span>A person with disability (as defined in the law)</span></li>
+            <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span>A person affected by certain disasters/industrial circumstances (as specified in the Act)</span></li>
+            <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span>An industrial workman, a person in custody, and others covered by Section 12 (including persons with limited income, subject to conditions)</span></li>
+          </ul>
+          <p class="text-muted" style="font-size:.9rem;line-height:1.8;"><strong>Note:</strong> This is a simplified awareness summary. For the full and official list/conditions, see the Legal Services Authorities Act, 1987 on India Code or visit NALSA.</p>
+        </div>
+        <div class="reveal">
+          <div class="info-panel">
+            <div class="info-panel-header"><div class="info-panel-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></div><div><h3>How to apply (general steps)</h3><p>Process may vary by location</p></div></div>
+            <ol class="step-list">
+              <li class="step-list-item"><span class="step-num">1</span><div><strong>Identify the nearest Legal Services Authority</strong><p>Find your District Legal Services Authority (DLSA) or Taluk Legal Services Committee using official NALSA/SLSA websites.</p></div></li>
+              <li class="step-list-item"><span class="step-num">2</span><div><strong>Prepare basic documents</strong><p>Carry identity/address proof and any documents related to your case (if available). Requirements may vary.</p></div></li>
+              <li class="step-list-item"><span class="step-num">3</span><div><strong>Submit an application</strong><p>Apply to the concerned authority (online/offline as available). The authority will explain the local process.</p></div></li>
+              <li class="step-list-item"><span class="step-num">4</span><div><strong>Eligibility check by the authority</strong><p>The Legal Services Authority decides eligibility and next steps under the Act and rules.</p></div></li>
+            </ol>
+            <a class="panel-link" href="https://nalsa.gov.in/" target="_blank" rel="noopener noreferrer">Check official NALSA guidance <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="directoryHeading">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span><span>Find Legal Aid</span></p>
+            <h2 class="section-title" id="directoryHeading">Legal aid directory (sample)</h2>
+            <p class="section-subtitle">This directory shows sample listings for demonstration, plus official authority links. Always verify contact details on the official NALSA/SLSA website before visiting or calling.</p>
+          </div>
+        </div>
+        <div class="notice-banner mb-24"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><p><strong>Sample data notice:</strong> Some entries below are marked as "Sample". Phone numbers/addresses may be placeholders. For real and current contact details, use the official NALSA/SLSA websites linked on each card.</p></div>
+        <div class="filter-bar reveal">
+          <div class="filter-group"><label for="aidState">State</label><select id="aidState" class="filter-select"><option value="All">All states</option></select></div>
+          <div class="filter-group"><label for="aidDistrict">District</label><select id="aidDistrict" class="filter-select"><option value="All">All districts</option></select></div>
+          <div class="filter-group"><label for="aidType">Authority type</label><select id="aidType" class="filter-select"><option value="All">All types</option><option value="NALSA">NALSA</option><option value="SLSA">SLSA</option><option value="DLSA">DLSA</option><option value="Taluk">Taluk Legal Services Committee</option></select></div>
+          <div class="filter-group" style="flex:1.4 1 240px;"><label for="aidSearch">Search by name/place</label><input type="text" id="aidSearch" class="filter-input" placeholder="e.g. Bhatkal, Karnataka, DLSA..."></div>
+          <div class="filter-actions"><button type="button" class="btn btn-secondary" id="aidClear">Clear</button></div>
+        </div>
+        <p class="results-count mb-16"><strong id="aidCount">0</strong> centre(s) shown</p>
+        <div class="centre-grid" id="aidGrid"></div>
+        <div class="no-results mt-24" id="aidNoResults" style="display:none;"><i class="fa-regular fa-face-frown" aria-hidden="true"></i><h3>No matching centres</h3><p>Try changing the state, district, or search term.</p></div>
+        <div class="content-card mt-32 reveal">
+          <div class="split-layout" style="gap:24px; align-items:start;">
+            <div>
+              <h2 class="page-card-title" style="font-size:1.5rem;">Need the official directory?</h2>
+              <p class="page-card-sub mb-0">For the most accurate and up-to-date contact details, use the official Legal Services Authority websites. You can start with NALSA and then open your State Legal Services Authority page.</p>
+            </div>
+            <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-start;">
+              <a class="btn btn-primary" href="https://nalsa.gov.in/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> NALSA Official</a>
+              <a class="btn btn-outline" href="https://karnataka.nalsa.gov.in/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> KSLSA (Karnataka)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+  <!-- ==================== COMPLAINTS ==================== -->
+  <section id="page-complaints" class="page-view" style="display:none;">
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <p class="eyebrow"><span class="eyebrow-line"></span><span>Complaint Procedures</span></p>
+        <h1 class="page-hero-title">Step-by-step complaint guides</h1>
+        <p class="page-hero-text">Clear, general guidance on how to raise common complaints in India. Procedures can vary by case and location — always verify details on the official portal or authority.</p>
+        <div class="page-hero-meta">
+          <span class="meta-pill"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Step-by-step guides</span>
+          <span class="meta-pill"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Downloadable checklists</span>
+          <span class="meta-pill"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> General information only</span>
+        </div>
+      </div>
+    </section>
+    <div class="breadcrumb-bar"><div class="container"><nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="#home" data-route="home">Home</a></li><li class="current" aria-current="page">Complaint Procedures</li></ol></nav></div></div>
+    <section class="section">
+      <div class="container">
+        <div class="disclaimer-inline mb-24"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><p><strong>Important:</strong> These are general awareness steps, not legal advice. Fees, timelines, and the correct forum can vary. Items marked <strong>[Verify on official site]</strong> must be confirmed on the official website/authority. In an emergency, call <strong>112</strong>.</p></div>
+        <div class="tabs" role="tablist" aria-label="Complaint type" id="complaintTabs">
+          <button class="tab-btn active" data-ctab="consumer"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> Consumer</button>
+          <button class="tab-btn" data-ctab="women"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Women</button>
+          <button class="tab-btn" data-ctab="labour"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Labour</button>
+          <button class="tab-btn" data-ctab="cyber"><i class="fa-solid fa-shield-virus" aria-hidden="true"></i> Cyber</button>
+          <button class="tab-btn" data-ctab="general"><i class="fa-solid fa-file-circle-exclamation" aria-hidden="true"></i> General / Police</button>
+        </div>
+        <div id="complaintPanels"></div>
+
+        <div class="section-header mt-32">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span>Common Questions</span></p>
+          <h2 class="section-title" style="font-size:1.8rem;">Questions about filing complaints</h2>
+        </div>
+        <div class="accordion" id="complaintFaq">
+          <div class="accordion-item"><button class="accordion-trigger" aria-expanded="true" aria-controls="cq1" id="cq1-btn"><span>Do I need a lawyer to file a complaint?</span><i class="fa-solid fa-chevron-down accordion-icon" aria-hidden="true"></i></button><div class="accordion-panel open" id="cq1" aria-labelledby="cq1-btn"><div class="accordion-panel-inner"><p>It depends on the type of complaint and the forum. Some processes can be started by individuals, while others may benefit from legal guidance. If you need help, you can contact a Legal Services Authority (DLSA/SLSA) to ask about free legal aid. This is general information only.</p></div></div></div>
+          <div class="accordion-item"><button class="accordion-trigger" aria-expanded="false" aria-controls="cq2" id="cq2-btn"><span>What if I don't have all the documents?</span><i class="fa-solid fa-chevron-down accordion-icon" aria-hidden="true"></i></button><div class="accordion-panel" id="cq2" aria-labelledby="cq2-btn"><div class="accordion-panel-inner"><p>Collect whatever you have (bills, screenshots, messages, dates, names). Many authorities can guide you on what is essential. Check the official portal/office instructions for the specific requirements.</p></div></div></div>
+          <div class="accordion-item"><button class="accordion-trigger" aria-expanded="false" aria-controls="cq3" id="cq3-btn"><span>How long will it take?</span><i class="fa-solid fa-chevron-down accordion-icon" aria-hidden="true"></i></button><div class="accordion-panel" id="cq3" aria-labelledby="cq3-btn"><div class="accordion-panel-inner"><p>Timelines vary by case type, forum, and location. This portal does not guess timelines. Look for timeline information on the official portal or ask the concerned authority. Items marked "[Verify on official site]" indicate where you should confirm.</p></div></div></div>
+          <div class="accordion-item"><button class="accordion-trigger" aria-expanded="false" aria-controls="cq4" id="cq4-btn"><span>Can this portal file a complaint for me?</span><i class="fa-solid fa-chevron-down accordion-icon" aria-hidden="true"></i></button><div class="accordion-panel" id="cq4" aria-labelledby="cq4-btn"><div class="accordion-panel-inner"><p>No. This portal is for awareness and general information only. It does not file complaints, connect you with lawyers, or provide legal advice. Use the official links provided to access the correct authority or portal.</p></div></div></div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ==================== RESOURCES ==================== -->
+  <section id="page-resources" class="page-view" style="display:none;">
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <p class="eyebrow"><span class="eyebrow-line"></span><span>Trusted Resources</span></p>
+        <h1 class="page-hero-title">Legal resources &amp; official contacts</h1>
+        <p class="page-hero-text">Access official websites, guidelines, and forms from trusted government sources. Always use official portals for the latest information.</p>
+        <div class="page-hero-meta">
+          <span class="meta-pill"><i class="fa-solid fa-link" aria-hidden="true"></i> Official links</span>
+          <span class="meta-pill"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> Guidelines &amp; forms</span>
+          <span class="meta-pill"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Verify before use</span>
+        </div>
+      </div>
+    </section>
+    <div class="breadcrumb-bar"><div class="container"><nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="#home" data-route="home">Home</a></li><li class="current" aria-current="page">Resources</li></ol></nav></div></div>
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar reveal">
+          <div class="filter-group" style="flex:1.4 1 260px;"><label for="resourceSearch">Search resources</label><input type="text" id="resourceSearch" class="filter-input" placeholder="Search by name or keyword..."></div>
+          <div class="filter-group"><label for="resourceTypeFilter">Type</label><select id="resourceTypeFilter" class="filter-select"><option value="All">All types</option><option value="Official Websites">Official Websites</option><option value="Guidelines">Guidelines</option><option value="Forms">Forms</option></select></div>
+          <div class="filter-actions"><button type="button" class="btn btn-secondary" id="clearResourceFilters">Clear</button></div>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Resource type" id="resourceTabs">
+          <button class="tab-btn active" data-res-tab="All">All</button>
+          <button class="tab-btn" data-res-tab="Official Websites">Official Websites</button>
+          <button class="tab-btn" data-res-tab="Guidelines">Guidelines</button>
+          <button class="tab-btn" data-res-tab="Forms">Forms</button>
+        </div>
+        <p class="results-count mb-16"><strong id="resourceCount">0</strong> resource(s) shown</p>
+        <div class="resource-list-grid" id="resourceGrid"></div>
+        <div class="no-results mt-24" id="resourceNoResults" style="display:none;"><i class="fa-regular fa-face-frown" aria-hidden="true"></i><h3>No resources match your search</h3><p>Try a different keyword or clear the filters.</p></div>
+        <div class="content-card mt-32 reveal">
+          <div class="split-layout" style="gap:24px; align-items:start;">
+            <div>
+              <h2 class="page-card-title" style="font-size:1.4rem;">Important contact note</h2>
+              <p class="page-card-sub mb-0">Contact details for Legal Services Authorities can change. For the most accurate phone numbers, addresses, and office timings, always check the official NALSA or your State Legal Services Authority website.</p>
+            </div>
+            <div><div class="aside-links"><a href="https://nalsa.gov.in/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> NALSA - National Legal Services Authority</a><a href="https://karnataka.nalsa.gov.in/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Karnataka State Legal Services Authority (KSLSA)</a><a href="https://www.indiacode.nic.in/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> India Code (official laws)</a></div></div>
+          </div>
+        </div>
+        <div class="disclaimer-inline mt-24"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><p><strong>Disclaimer:</strong> External links lead to official or public government websites. This portal is not responsible for external content. Use official sources for the latest and most accurate information.</p></div>
+      </div>
+    </section>
+  </section>
+  <!-- ==================== QUIZ ==================== -->
+  <section id="page-quiz" class="page-view" style="display:none;">
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <p class="eyebrow"><span class="eyebrow-line"></span><span>Awareness Quiz</span></p>
+        <h1 class="page-hero-title">Test your legal awareness</h1>
+        <p class="page-hero-text">A short, friendly quiz on basic legal rights and free legal aid in India. Learn from explanations after each question. For awareness only — not legal advice.</p>
+        <div class="page-hero-meta">
+          <span class="meta-pill"><i class="fa-solid fa-circle-question" aria-hidden="true"></i> One question at a time</span>
+          <span class="meta-pill"><i class="fa-solid fa-clock" aria-hidden="true"></i> 30 seconds per question</span>
+          <span class="meta-pill"><i class="fa-solid fa-award" aria-hidden="true"></i> Score &amp; review at the end</span>
+        </div>
+      </div>
+    </section>
+    <div class="breadcrumb-bar"><div class="container"><nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="#home" data-route="home">Home</a></li><li class="current" aria-current="page">Awareness Quiz</li></ol></nav></div></div>
+    <section class="section">
+      <div class="container" id="quizApp">
+        <div id="quizSetup">
+          <div class="quiz-setup">
+            <div class="content-card reveal visible">
+              <p class="eyebrow"><span class="eyebrow-line"></span><span>Choose a Category</span></p>
+              <h2 class="page-card-title">Pick a quiz topic</h2>
+              <p class="page-card-sub">Select a category, then start the quiz. You can also choose "All categories" for a mixed quiz.</p>
+              <div class="quiz-option-cards" id="quizCategoryGrid">
+                <button type="button" class="quiz-cat-card selected" data-category="All"><h3>All Categories</h3><p>Mixed questions from all topics</p></button>
+              </div>
+            </div>
+            <div class="content-card reveal visible">
+              <p class="eyebrow"><span class="eyebrow-line"></span><span>Ready?</span></p>
+              <h2 class="page-card-title">Before you start</h2>
+              <ul class="check-list">
+                <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span><strong>Category:</strong> <span id="selectedCategoryLabel">All categories</span></span></li>
+                <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span><strong>Questions:</strong> <span id="quizQuestionCount">0</span> questions</span></li>
+                <li><span class="check-icon"><i class="fa-solid fa-clock" aria-hidden="true"></i></span><span><strong>Time:</strong> 30 seconds per question (auto-moves when time ends)</span></li>
+                <li><span class="check-icon"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span><span><strong>Note:</strong> This quiz is for awareness only, not legal advice.</span></li>
+              </ul>
+              <div class="mt-24" style="display:flex; gap:12px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" id="startQuizBtn"><i class="fa-solid fa-play" aria-hidden="true"></i> Start Quiz</button>
+                <a href="#rights" data-route="rights" class="btn btn-secondary">Review Rights First</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="quizPanel" style="display:none;">
+          <div class="quiz-shell content-card">
+            <div class="quiz-topbar">
+              <div class="quiz-progress-wrap">
+                <div class="quiz-progress-meta"><span id="progressText">Question 1 of 1</span><span id="questionCounter">1 / 1</span></div>
+                <div class="quiz-progress"><div class="quiz-progress-fill" id="progressFill" style="width:0%"></div></div>
+              </div>
+              <div class="timer-box" id="timerBox"><i class="fa-regular fa-clock" aria-hidden="true"></i><span>Time left: <strong id="timerValue">30</strong>s</span></div>
+            </div>
+            <div class="quiz-question-meta">
+              <span class="badge" id="questionCategory">Category</span>
+              <span class="badge badge-outline" id="questionDifficulty">Beginner</span>
+            </div>
+            <h2 class="quiz-question" id="questionText">Question text</h2>
+            <div class="quiz-options" id="optionsWrap"></div>
+            <div class="quiz-actions">
+              <button type="button" class="btn btn-secondary" id="prevBtn"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</button>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline" id="changeCategoryBtn">Change Category</button>
+                <button type="button" class="btn btn-primary" id="nextBtn">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                <button type="button" class="btn btn-primary" id="submitBtn" style="display:none;"><i class="fa-solid fa-check" aria-hidden="true"></i> Submit Quiz</button>
+              </div>
+            </div>
+            <p class="muted-note mt-16"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Your answer is saved when you select an option. You can go back before submitting.</p>
+          </div>
+        </div>
+
+        <div id="quizResultPanel" style="display:none;">
+          <div class="content-card" style="max-width:980px; margin:0 auto;">
+            <div class="score-card">
+              <div class="score-ring" id="scoreRing"><div class="score-ring-inner"><div class="score-value" id="scoreValue">0%</div><div class="score-label" id="scoreLabel">0 / 0 correct</div></div></div>
+              <div class="score-info">
+                <p class="eyebrow"><span class="eyebrow-line"></span><span>Quiz Complete</span></p>
+                <h2>Well done for learning!</h2>
+                <p id="resultMessage">Here's how you did.</p>
+                <div style="margin:10px 0 6px;"><span class="result-badge" id="resultBadge"><i class="fa-solid fa-seedling" aria-hidden="true"></i> Beginner</span></div>
+                <p class="muted-note" style="margin-top:8px;"><strong>Category:</strong> <span id="resultCategoryLabel">All categories</span></p>
+                <div class="score-stats">
+                  <div class="score-stat"><div class="num" id="statCorrect">0</div><div class="lbl">Correct</div></div>
+                  <div class="score-stat"><div class="num" id="statWrong">0</div><div class="lbl">Wrong</div></div>
+                  <div class="score-stat"><div class="num" id="statTotal">0</div><div class="lbl">Total</div></div>
+                </div>
+                <div class="detail-actions no-print" style="margin-top:18px;">
+                  <button type="button" class="btn btn-primary" id="retakeBtn"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Retake Quiz</button>
+                  <a href="#rights" data-route="rights" class="btn btn-secondary"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Explore Rights</a>
+                  <a href="#legal-aid" data-route="legal-aid" class="btn btn-outline"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Find Legal Aid</a>
+                </div>
+              </div>
+            </div>
+            <hr class="divider">
+            <div class="section-header" style="margin-bottom:18px;">
+              <p class="eyebrow"><span class="eyebrow-line"></span><span>Answer Review</span></p>
+              <h3 class="section-title" style="font-size:1.8rem;">Learn from each question</h3>
+              <p class="section-subtitle">Review the correct answers and explanations below.</p>
+            </div>
+            <div class="review-list" id="reviewList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+  <!-- ==================== FAQ ==================== -->
+  <section id="page-faq" class="page-view" style="display:none;">
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <p class="eyebrow"><span class="eyebrow-line"></span><span>FAQ</span></p>
+        <h1 class="page-hero-title">Frequently asked questions</h1>
+        <p class="page-hero-text">Clear answers to common questions about legal aid, legal rights, and how to use this portal.</p>
+      </div>
+    </section>
+    <div class="breadcrumb-bar"><div class="container"><nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="#home" data-route="home">Home</a></li><li class="current" aria-current="page">FAQ</li></ol></nav></div></div>
+    <section class="section">
+      <div class="container faq-layout">
+        <div>
+          <div class="section-header" style="margin-bottom:24px;">
+            <p class="eyebrow"><span class="eyebrow-line"></span><span>Common Questions</span></p>
+            <h2 class="section-title" style="font-size:2rem;">Answers you can trust</h2>
+            <p class="section-subtitle">These answers are for general awareness. For official details, use the links to NALSA, KSLSA, and India Code.</p>
+          </div>
+          <div class="accordion" id="faqAccordion"></div>
+          <div class="disclaimer-inline mt-24"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><p><strong>Reminder:</strong> This portal provides general legal information only, not legal advice. For advice about your specific situation, consult a qualified lawyer or an authorised Legal Services Authority.</p></div>
+        </div>
+        <aside class="faq-aside">
+          <div class="aside-card"><h3><i class="fa-solid fa-link" aria-hidden="true"></i> Official links</h3><div class="aside-links"><a href="https://nalsa.gov.in/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> NALSA (Legal Aid)</a><a href="https://karnataka.nalsa.gov.in/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Karnataka SLSA</a><a href="https://www.indiacode.nic.in/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> India Code (Laws)</a></div></div>
+          <div class="aside-card"><h3><i class="fa-solid fa-compass" aria-hidden="true"></i> Next steps</h3><p class="mb-16">Still not sure where to start? These pages can help.</p><div class="aside-links"><a href="#rights" data-route="rights"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Know Your Rights</a><a href="#legal-aid" data-route="legal-aid"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Free Legal Aid</a><a href="#complaints" data-route="complaints"><i class="fa-solid fa-file-circle-check" aria-hidden="true"></i> Complaint Procedures</a></div></div>
+          <div class="aside-card"><h3><i class="fa-solid fa-phone" aria-hidden="true"></i> Helplines</h3><p class="muted-note">Verify on official sites. Emergency: <a href="tel:112" style="color:#a07f12;font-weight:700;">112</a>, Women: <a href="tel:181" style="color:#a07f12;font-weight:700;">181</a>, Cyber: <a href="tel:1930" style="color:#a07f12;font-weight:700;">1930</a>, NALSA: <a href="tel:15100" style="color:#a07f12;font-weight:700;">15100</a>.</p></div>
+        </aside>
+      </div>
+    </section>
+  </section>
+
+  <!-- ==================== ABOUT ==================== -->
+  <section id="page-about" class="page-view" style="display:none;">
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <p class="eyebrow"><span class="eyebrow-line"></span><span>About the Portal</span></p>
+        <h1 class="page-hero-title">Legal awareness for every citizen</h1>
+        <p class="page-hero-text">This portal was created as an educational mini-project to make basic legal rights and free legal-aid information easy to understand and easy to find.</p>
+      </div>
+    </section>
+    <div class="breadcrumb-bar"><div class="container"><nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="#home" data-route="home">Home</a></li><li class="current" aria-current="page">About</li></ol></nav></div></div>
+    <section class="section">
+      <div class="container split-layout">
+        <div class="reveal visible">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span>Our Mission</span></p>
+          <h2 class="section-title">Simple. Reliable. Accessible.</h2>
+          <p class="section-lead">Many people do not know their basic legal rights or where to get free legal help. This portal aims to bridge that gap with clear, verified, beginner-friendly information.</p>
+          <ul class="check-list">
+            <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span><strong>Awareness first:</strong> explain rights and procedures in plain English.</span></li>
+            <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span><strong>Official sources:</strong> point users to NALSA, SLSA/DLSA, and India Code for authentic information.</span></li>
+            <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span><strong>Safe &amp; responsible:</strong> no legal advice, no fake claims, and clear disclaimers.</span></li>
+            <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span><strong>Accessible design:</strong> responsive, readable, and usable on mobile devices.</span></li>
+          </ul>
+        </div>
+        <div class="reveal visible">
+          <div class="info-panel">
+            <div class="info-panel-header"><div class="info-panel-icon"><i class="fa-solid fa-bullseye" aria-hidden="true"></i></div><div><h3>What this portal does (and does not do)</h3><p>Clear boundaries build trust</p></div></div>
+            <ul class="check-list" style="margin-bottom:0;">
+              <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span>Provides general legal information and awareness.</span></li>
+              <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span>Helps users find official legal-aid resources.</span></li>
+              <li><span class="check-icon" style="color:#c75b52;"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i></span><span>Does <strong>not</strong> provide legal advice or case-specific guidance.</span></li>
+              <li><span class="check-icon" style="color:#c75b52;"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i></span><span>Does <strong>not</strong> connect users with lawyers or decide eligibility.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-header section-header-center">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span>Project Team</span><span class="eyebrow-line"></span></p>
+          <h2 class="section-title">Built by students of AITM, Bhatkal</h2>
+          <p class="section-subtitle">A Computer Science mini-project focused on legal awareness and access to free legal-aid information.</p>
+        </div>
+        <div class="team-grid">
+          <div class="team-card reveal visible"><div class="team-avatar">T</div><h3>Tasmiya</h3><p>3rd Year CSE Student</p><span class="badge">AITM, Bhatkal</span></div>
+          <div class="team-card reveal visible"><div class="team-avatar">T</div><h3>Tanees</h3><p>3rd Year CSE Student</p><span class="badge">AITM, Bhatkal</span></div>
+          <div class="team-card reveal visible"><div class="team-avatar">T</div><h3>Tamanna</h3><p>3rd Year CSE Student</p><span class="badge">AITM, Bhatkal</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container split-layout">
+        <div class="content-card reveal visible" id="contactCard">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span>Contact / Feedback</span></p>
+          <h2 class="page-card-title">Send a message (demo)</h2>
+          <p class="page-card-sub">This form is a front-end demo for the project. It does not send data to a server. For real legal help, contact an official Legal Services Authority.</p>
+          <div class="notice-banner mb-16"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><p><strong>Demo only:</strong> No backend/email is connected. Do not share sensitive personal case details here.</p></div>
+          <form id="contactForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group"><label class="form-label" for="cName">Full name</label><input class="form-input" id="cName" name="name" type="text" placeholder="Your name" autocomplete="name"></div>
+              <div class="form-group"><label class="form-label" for="cEmail">Email address</label><input class="form-input" id="cEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email"></div>
+            </div>
+            <div class="form-group"><label class="form-label" for="cSubject">Subject</label><select class="form-select" id="cSubject" name="subject"><option value="General feedback">General feedback</option><option value="Suggestion">Suggestion</option><option value="Content correction">Content correction</option><option value="Other">Other</option></select></div>
+            <div class="form-group"><label class="form-label" for="cMessage">Message</label><textarea class="form-textarea" id="cMessage" name="message" placeholder="Write your message..." maxlength="800"></textarea><div class="form-help"><span id="msgCount">0</span>/800 characters</div></div>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Send (Demo)</button>
+          </form>
+          <div id="contactSuccess" class="contact-success"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><div><strong>Message recorded (demo).</strong><p style="margin:4px 0 0; font-size:.9rem; line-height:1.7;">Thank you for your feedback. This is a demo form and was not sent to a server. For legal assistance, please contact an official Legal Services Authority.</p></div></div>
+        </div>
+        <div class="content-card reveal visible">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span>Project Details</span></p>
+          <h2 class="page-card-title">About this project</h2>
+          <div style="display:flex; flex-direction:column; gap:14px; margin-top:10px;">
+            <div class="about-meta-row"><span class="about-meta-label">Project type</span><span class="about-meta-value">Educational mini-project (CSE)</span></div>
+            <div class="about-meta-row"><span class="about-meta-label">Institution</span><span class="about-meta-value">Anjuman Institute of Technology and Management (AITM), Bhatkal</span></div>
+            <div class="about-meta-row"><span class="about-meta-label">Focus</span><span class="about-meta-value">Legal awareness &amp; access to free legal aid information</span></div>
+            <div class="about-meta-row"><span class="about-meta-label">Tech stack</span><span class="about-meta-value">HTML, CSS, JavaScript, Java, Spring Boot, Thymeleaf</span></div>
+            <div class="about-meta-row"><span class="about-meta-label">Data</span><span class="about-meta-value">Sample/in-memory data for demo (MySQL-ready structure)</span></div>
+          </div>
+          <hr class="divider">
+          <h3 style="color:var(--navy); margin-bottom:8px;">Disclaimer</h3>
+          <p style="color:var(--muted); font-size:.92rem; line-height:1.85;">This portal is for general legal information and awareness only. It is not legal advice, not a substitute for a lawyer, and not an official government website. Always verify information on official sources such as NALSA, State Legal Services Authorities, and India Code.</p>
+        </div>
+      </div>
+    </section>
+  </section>
+</main>
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-main">
+      <div class="container footer-grid">
+        <div class="footer-col footer-about">
+          <div class="footer-brand">
+            <span class="brand-icon">
+              <img src="images/logo.svg" alt="Legal Aid logo" class="brand-logo" width="28" height="28" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';">
+              <i class="fa-solid fa-scale-balanced brand-fallback-icon" aria-hidden="true" style="display:none;"></i>
+            </span>
+            <div><div class="footer-brand-name">Legal Aid &amp; Rights Awareness Portal</div><div class="footer-brand-sub">Know your rights. Find the right help.</div></div>
+          </div>
+          <p class="footer-text">An information and awareness platform to help Indian citizens understand basic legal rights and find official free legal-aid resources in simple language.</p>
+          <div class="footer-social-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>For official updates, visit NALSA and State Legal Services Authority websites.</span></div>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="#home" data-route="home">Home</a></li>
+            <li><a href="#rights" data-route="rights">Know Your Rights</a></li>
+            <li><a href="#legal-aid" data-route="legal-aid">Free Legal Aid</a></li>
+            <li><a href="#complaints" data-route="complaints">Complaint Procedures</a></li>
+            <li><a href="#resources" data-route="resources">Legal Resources</a></li>
+            <li><a href="#quiz" data-route="quiz">Awareness Quiz</a></li>
+            <li><a href="#faq" data-route="faq">FAQ</a></li>
+            <li><a href="#about" data-route="about">About &amp; Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-heading">Official Sources</h3>
+          <ul class="footer-links">
+            <li><a href="https://nalsa.gov.in/" target="_blank" rel="noopener noreferrer">NALSA <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i></a></li>
+            <li><a href="https://karnataka.nalsa.gov.in/" target="_blank" rel="noopener noreferrer">Karnataka SLSA <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.indiacode.nic.in/" target="_blank" rel="noopener noreferrer">India Code <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i></a></li>
+            <li><a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">Cybercrime Portal <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i></a></li>
+            <li><a href="https://consumerhelpline.gov.in/" target="_blank" rel="noopener noreferrer">Consumer Helpline <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i></a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-heading">Important Helplines</h3>
+          <p class="footer-note-small"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Verify numbers on official websites.</p>
+          <ul class="helpline-list">
+            <li><span class="helpline-label">Emergency (All-in-One)</span><a class="helpline-number" href="tel:112">112</a></li>
+            <li><span class="helpline-label">Women Helpline</span><a class="helpline-number" href="tel:181">181</a></li>
+            <li><span class="helpline-label">Cyber Crime (Financial Fraud)</span><a class="helpline-number" href="tel:1930">1930</a></li>
+            <li><span class="helpline-label">NALSA Legal Aid</span><a class="helpline-number" href="tel:15100">15100</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-disclaimer">
+      <div class="container disclaimer-inner">
+        <div class="disclaimer-icon"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i></div>
+        <p><strong>Disclaimer:</strong> This portal provides general legal information and awareness only. It is <strong>not legal advice</strong>, not a substitute for a qualified lawyer, and not a government decision-making tool. It does not connect users with lawyers and does not determine eligibility for legal aid. For advice about your specific situation, contact a qualified advocate or an authorised Legal Services Authority. Always verify details on official sources.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; 2026 Legal Aid &amp; Rights Awareness Portal. Built as an educational mini-project (AITM, Bhatkal).</p>
+        <p class="footer-bottom-links"><a href="#about" data-route="about">About</a><span aria-hidden="true">|</span><a href="#faq" data-route="faq">FAQ</a><span aria-hidden="true">|</span><a href="https://nalsa.gov.in/" target="_blank" rel="noopener noreferrer">NALSA Official</a></p>
+      </div>
+    </div>
+    <button class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+  </footer>
+
+  <!-- Chatbot -->
+  <div class="chatbot" id="chatbot">
+    <button class="chatbot-toggle" id="chatbotToggle" aria-label="Open help assistant" aria-expanded="false" aria-controls="chatbotWindow">
+      <i class="fa-solid fa-comments" id="chatbotToggleIcon" aria-hidden="true"></i>
+      <span class="chatbot-toggle-label">Ask</span>
+    </button>
+    <div class="chatbot-window" id="chatbotWindow" aria-hidden="true" role="dialog" aria-label="Legal awareness assistant (demo)">
+      <div class="chatbot-header">
+        <div class="chatbot-header-info">
+          <div class="chatbot-avatar"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></div>
+          <div>
+            <div class="chatbot-title">Legal Awareness Assistant</div>
+            <div class="chatbot-status"><span class="status-dot"></span> Demo &bull; General info only</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button class="chatbot-close" id="chatbotClear" aria-label="Clear chat" title="Clear chat"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>
+          <button class="chatbot-close" id="chatbotClose" aria-label="Close assistant" title="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        </div>
+      </div>
+      <div class="chatbot-messages" id="chatbotMessages" aria-live="polite"></div>
+      <div class="chatbot-suggestions" id="chatbotSuggestions">
+        <button class="suggestion-btn" data-question="What is free legal aid?">What is free legal aid?</button>
+        <button class="suggestion-btn" data-question="What are fundamental rights?">Fundamental rights</button>
+        <button class="suggestion-btn" data-question="How do I file a consumer complaint?">Consumer complaint</button>
+        <button class="suggestion-btn" data-question="How to contact legal aid in Karnataka?">Legal aid in Karnataka</button>
+      </div>
+      <div class="chatbot-disclaimer"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Demo assistant. General information only, not legal advice.</span></div>
+      <form class="chatbot-input-area" id="chatbotForm" autocomplete="off">
+        <label for="chatbotInput" class="sr-only">Type your question</label>
+        <input type="text" id="chatbotInput" class="chatbot-input" placeholder="Type a question..." maxlength="300">
+        <button type="submit" class="chatbot-send" aria-label="Send message"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+      </form>
+    </div>
+  </div>
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+  <style>
+    /* Resources */
+    .resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .resource-card,.resource-list-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:all var(--transition)}
+    .resource-card:hover,.resource-list-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+    .resource-icon{width:48px;height:48px;border-radius:12px;background:#f3f7fb;color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+    html[data-theme="dark"] .resource-icon{background:#1e2a3a;color:#f0d67a}
+    .resource-type{display:inline-flex;align-self:flex-start;padding:5px 10px;border-radius:999px;background:#eef3f8;color:var(--muted);font-size:.72rem;font-weight:700;margin-bottom:12px}
+    .resource-card h3,.resource-list-card h3{font-size:1.05rem;color:var(--navy);margin-bottom:8px;line-height:1.45}
+    .resource-card p,.resource-list-card p{color:var(--muted);font-size:.9rem;line-height:1.75;margin-bottom:14px;flex-grow:1}
+    html[data-theme="dark"] .resource-card h3,html[data-theme="dark"] .resource-list-card h3{color:#f2f6fa}
+    /* Quiz CTA */
+    .quiz-cta{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;background:linear-gradient(135deg,#fff,#f9f6ea);border:1px solid #eadfae;border-radius:24px;padding:34px;box-shadow:var(--shadow-sm)}
+    html[data-theme="dark"] .quiz-cta{background:linear-gradient(135deg,#151f2d,#1a2230);border-color:#3a3420}
+    .quiz-cta-meta{display:flex;gap:16px 22px;flex-wrap:wrap;margin:18px 0 24px;color:#4e5b6d;font-size:.9rem;font-weight:600}
+    .quiz-cta-meta span{display:inline-flex;align-items:center;gap:8px}
+    .quiz-cta-meta i{color:#9a7a10}
+    .quiz-visual-card{background:var(--white);border:1px solid var(--border);border-radius:18px;padding:24px;box-shadow:var(--shadow);max-width:480px;margin-left:auto}
+    .quiz-visual-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:16px}
+    .quiz-visual-badge{padding:6px 10px;border-radius:999px;background:#f7f1da;color:#8e7012;font-size:.74rem;font-weight:700}
+    .quiz-visual-timer{color:var(--muted);font-size:.84rem;font-weight:600}
+    .quiz-visual-question{font-weight:700;color:var(--navy);line-height:1.7;margin-bottom:16px}
+    html[data-theme="dark"] .quiz-visual-question{color:#f2f6fa}
+    .quiz-visual-options{display:grid;gap:10px}
+    .quiz-visual-option{padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:#fafbfd;color:#435164;font-size:.9rem}
+    .quiz-visual-option.correct{background:#eef9f3;border-color:#bfe3ce;color:#1f6a4a;font-weight:700}
+    /* Carousel */
+    .tips-carousel{position:relative;max-width:860px;margin:0 auto;min-height:170px}
+    .tip-slide{display:none;background:var(--white);border:1px solid var(--border);border-radius:20px;padding:34px 30px;text-align:center;box-shadow:var(--shadow-sm)}
+    .tip-slide.active{display:block}
+    .tip-icon{width:60px;height:60px;margin:0 auto 16px;border-radius:18px;background:var(--gold-soft);color:#9a7a10;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+    .tip-text{font-size:1.1rem;line-height:1.9;color:#314155;max-width:700px;margin:0 auto 10px}
+    html[data-theme="dark"] .tip-text{color:#dce7f3}
+    .tip-source{font-size:.8rem;color:var(--muted);font-weight:600}
+    .tips-controls{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:20px}
+    .tips-dots{display:flex;gap:8px}
+    .dot{width:10px;height:10px;border-radius:50%;background:#cfd8e3;border:none;padding:0}
+    .dot.active{background:var(--gold);width:24px;border-radius:999px}
+    /* FAQ/Accordion */
+    .faq-layout{display:grid;grid-template-columns:1.6fr .9fr;gap:30px;align-items:start}
+    .accordion{display:flex;flex-direction:column;gap:14px}
+    .accordion-item{background:var(--white);border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:var(--shadow-sm)}
+    .accordion-trigger{width:100%;padding:18px 20px;text-align:left;font-weight:700;color:var(--navy);display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:.98rem}
+    .accordion-trigger:hover{background:#fafbfd}
+    html[data-theme="dark"] .accordion-trigger{color:#f0f4f8}
+    html[data-theme="dark"] .accordion-trigger:hover{background:#182334}
+    .accordion-icon{color:#9a7a10;transition:transform var(--transition);flex-shrink:0}
+    .accordion-trigger[aria-expanded="true"] .accordion-icon{transform:rotate(180deg)}
+    .accordion-panel{display:none}
+    .accordion-panel.open{display:block}
+    .accordion-panel-inner{padding:0 20px 20px;color:var(--muted);line-height:1.85;font-size:.94rem}
+    .aside-card{padding:24px;margin-bottom:20px}
+    .aside-card h3{font-size:1.05rem;color:var(--navy);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+    html[data-theme="dark"] .aside-card h3{color:#f2f6fa}
+    .aside-card h3 i{color:#9a7a10}
+    .aside-muted{color:var(--muted);font-size:.9rem;line-height:1.75;margin-bottom:16px}
+    .aside-helpline{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--border);font-size:.9rem}
+    .aside-helpline span{color:var(--muted)}
+    .aside-helpline a{font-weight:800;color:var(--navy)}
+    html[data-theme="dark"] .aside-helpline a{color:#f0d67a}
+    .aside-note{margin-top:14px;font-size:.8rem;color:var(--muted);line-height:1.7;display:flex;gap:8px}
+    .aside-note i{color:#9a7a10;margin-top:3px}
+    .aside-card-soft{background:#fbfaf5}
+    html[data-theme="dark"] .aside-card-soft{background:#182232}
+    .aside-links{display:flex;flex-direction:column;gap:10px}
+    .aside-links a{color:var(--navy);font-weight:600;font-size:.92rem;display:flex;gap:10px;align-items:flex-start;line-height:1.6}
+    .aside-links a:hover{color:#9a7a10}
+    .aside-links a i{color:#9a7a10;margin-top:4px;font-size:.8rem}
+    html[data-theme="dark"] .aside-links a{color:#dce8f6}
+    /* CTA band */
+    .cta-band{background:linear-gradient(135deg,var(--navy-dark) 0%,var(--navy-mid) 100%);color:#fff;padding:54px 0}
+    .cta-band-inner{display:flex;justify-content:space-between;gap:30px;align-items:center}
+    .eyebrow-light{color:#f0d67a}.eyebrow-light .eyebrow-line{background:#f0d67a}
+    .cta-band-title{font-family:var(--heading);font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.2;margin:10px 0 10px;color:#fff}
+    .cta-band-text{color:#d7e4f4;font-size:1rem;line-height:1.8;max-width:640px}
+    .cta-band-actions{display:flex;gap:14px;flex-wrap:wrap;flex-shrink:0}
+    /* Footer */
+    .site-footer{background:#091a30;color:#d5e1f0;margin-top:0}
+    .footer-main{padding:56px 0 36px}
+    .footer-grid{display:grid;grid-template-columns:1.3fr .7fr .9fr .9fr;gap:34px}
+    .footer-brand{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+    .footer-brand-name{font-family:var(--heading);font-size:1.2rem;color:#fff;font-weight:700;line-height:1.3}
+    .footer-brand-sub{color:#aebdd2;font-size:.84rem;margin-top:4px}
+    .footer-text{color:#b9c9dc;line-height:1.85;font-size:.92rem;margin-bottom:18px;max-width:340px}
+    .footer-social-note{display:flex;gap:10px;color:#aebdd2;font-size:.82rem;line-height:1.7}
+    .footer-social-note i{color:var(--gold);margin-top:4px}
+    .footer-heading{color:#fff;font-size:1rem;margin-bottom:16px;font-weight:700}
+    .footer-links{display:flex;flex-direction:column;gap:10px}
+    .footer-links a{color:#c2d1e3;font-size:.9rem;display:inline-flex;gap:8px;align-items:center}
+    .footer-links a:hover{color:#fff}
+    .external-icon{font-size:.7rem;opacity:.8}
+    .footer-note-small{font-size:.78rem;color:#aebdd2;margin-bottom:14px;display:flex;gap:8px;line-height:1.6}
+    .footer-note-small i{color:var(--gold);margin-top:2px}
+    .helpline-list{display:flex;flex-direction:column;gap:12px}
+    .helpline-list li{display:flex;justify-content:space-between;gap:16px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08)}
+    .helpline-label{color:#c2d1e3;font-size:.84rem}
+    .helpline-number{color:#f0d67a;font-weight:800;font-size:.95rem}
+    .helpline-number:hover{color:#fff}
+    .footer-disclaimer{background:#071427;padding:20px 0;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
+    .disclaimer-inner{display:flex;gap:16px;align-items:flex-start}
+    .disclaimer-icon{width:38px;height:38px;border-radius:10px;background:rgba(201,162,39,.15);color:var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .footer-disclaimer p{color:#c5d3e5;font-size:.86rem;line-height:1.85}
+    .footer-disclaimer strong{color:#fff}
+    .footer-bottom{padding:18px 0 90px}
+    .footer-bottom-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap;color:#aebdd2;font-size:.82rem}
+    .footer-bottom-links{display:flex;gap:10px;align-items:center}
+    .footer-bottom-links a{color:#c9d7e8}
+    .footer-bottom-links a:hover{color:#fff}
+  </style>
+  <style>
+    .search-result-link{width:100%;text-align:left;background:#fbfcfe;cursor:pointer;font:inherit;color:inherit}
+    .search-result-link:hover{background:#f4f7fb}
+    .chat-msg.typing{opacity:.7;font-style:italic}
+    .quiz-option:disabled{opacity:.6;cursor:not-allowed}
+  </style>
+  <style>
+    /* Page hero / breadcrumb */
+    .page-hero{position:relative;background:linear-gradient(135deg,var(--navy-dark) 0%,var(--navy) 55%,#16406f 100%);color:#fff;padding:56px 0 44px;overflow:hidden}
+    .page-hero::after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;right:-90px;top:-140px;background:radial-gradient(circle,rgba(201,162,39,.24),rgba(201,162,39,0) 70%)}
+    .page-hero-inner{position:relative;z-index:2;max-width:900px}
+    .page-hero .eyebrow{color:#f0d67a}.page-hero .eyebrow-line{background:#f0d67a}
+    .page-hero-title{font-family:var(--heading);font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.16;color:#fff;margin:10px 0 14px;letter-spacing:-.3px}
+    .page-hero-text{font-size:1.02rem;line-height:1.9;color:#d9e6f5;max-width:800px}
+    .page-hero-meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+    .meta-pill{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);padding:8px 14px;border-radius:999px;font-size:.84rem;font-weight:600;color:#eaf2fb}
+    .meta-pill i{color:#f0d67a}
+    .breadcrumb-bar{background:#edf2f8;padding:12px 0;border-bottom:1px solid #dbe4ef}
+    html[data-theme="dark"] .breadcrumb-bar{background:#111b29;border-color:#26364a}
+    .breadcrumb{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.84rem;color:var(--muted)}
+    .breadcrumb li{display:flex;align-items:center;gap:10px}
+    .breadcrumb li:not(:last-child)::after{content:"/";color:#a8b4c3}
+    .breadcrumb a{font-weight:600;color:var(--navy-mid)}
+    .breadcrumb .current{font-weight:700;color:#6d7a8c}
+    /* Filters/cards/layout */
+    .filter-bar{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;background:var(--white);border:1px solid var(--border);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow-sm);margin-bottom:22px}
+    .filter-group{display:flex;flex-direction:column;gap:7px;min-width:190px;flex:1 1 200px}
+    .filter-group label{font-size:.84rem;font-weight:700;color:#465467}
+    .filter-input,.filter-select,.form-input,.form-select,.form-textarea{width:100%;border:1px solid #d5dfeb;border-radius:10px;background:#fff;padding:12px 14px;font-size:.92rem;outline:none;transition:all var(--transition)}
+    .filter-input:focus,.filter-select:focus,.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.14)}
+    html[data-theme="dark"] .filter-input,html[data-theme="dark"] .filter-select,html[data-theme="dark"] .form-input,html[data-theme="dark"] .form-select,html[data-theme="dark"] .form-textarea{background:#101724;border-color:#304158;color:#e6edf7}
+    html[data-theme="dark"] .filter-group label{color:#c8d5e5}
+    .filter-actions{display:flex;gap:10px;align-items:center}
+    .rights-layout{display:grid;grid-template-columns:280px 1fr;gap:28px;align-items:start}
+    .sidebar{position:sticky;top:130px;display:flex;flex-direction:column;gap:18px}
+    .sidebar-card{padding:22px}
+    .sidebar-title{font-size:.98rem;color:var(--navy);margin-bottom:14px;display:flex;align-items:center;gap:9px}
+    .sidebar-title i{color:#9a7a10}
+    html[data-theme="dark"] .sidebar-title{color:#f2f6fa}
+    .category-list{display:flex;flex-direction:column;gap:7px}
+    .category-filter{padding:9px 12px;border-radius:8px;text-align:left;font-size:.88rem;font-weight:600;color:#4d5b6e;transition:all var(--transition)}
+    .category-filter:hover{background:#f3f7fb;color:var(--navy)}
+    .category-filter.active{background:var(--navy);color:#fff}
+    html[data-theme="dark"] .category-filter{color:#cbd7e5}
+    html[data-theme="dark"] .category-filter:hover{background:#1a2636;color:#fff}
+    html[data-theme="dark"] .category-filter.active{background:#2b3f59;color:#fff}
+    .sidebar-note{color:var(--muted);font-size:.84rem;line-height:1.75}
+    .sidebar-note a{font-weight:700;text-decoration:underline}
+    .results-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+    .results-count{color:var(--muted);font-size:.92rem}
+    .results-count strong{color:var(--navy);font-size:1.1rem}
+    html[data-theme="dark"] .results-count strong{color:#f2f6fa}
+    .rights-grid,.centre-grid,.resource-list-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .centre-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:12px;transition:all var(--transition)}
+    .centre-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+    .centre-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+    .centre-icon{width:48px;height:48px;border-radius:13px;background:#f2f6fb;color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+    .centre-name{font-size:1.04rem;font-weight:700;color:var(--navy);line-height:1.45}
+    html[data-theme="dark"] .centre-name{color:#f2f6fa}
+    .centre-row{display:flex;gap:10px;font-size:.86rem;color:var(--muted);line-height:1.65}
+    .centre-row i{color:#9a7a10;width:16px;flex-shrink:0;margin-top:4px}
+    .centre-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+    .sample-flag{background:#fff4d6;color:#8c6b11;border:1px solid #ead8a2}
+    html[data-theme="dark"] .sample-flag{background:#332a15;color:#f0d67a;border-color:#574923}
+    .no-results{text-align:center;padding:50px 20px;background:var(--white);border:1px dashed var(--border);border-radius:var(--radius);color:var(--muted)}
+    .no-results i{font-size:2.4rem;color:#aab6c4;display:block;margin-bottom:12px}
+    .no-results h3{color:var(--navy);font-size:1.25rem;margin-bottom:8px}
+    html[data-theme="dark"] .no-results h3{color:#f2f6fa}
+    .notice-banner,.disclaimer-inline,.callout,.contact-success{display:flex;gap:14px;align-items:flex-start;background:#fff8e6;border:1px solid #eddba3;border-radius:12px;padding:16px 18px;color:#6a571b;line-height:1.75;font-size:.9rem}
+    .notice-banner i,.disclaimer-inline i,.callout i{color:#a07f12;margin-top:3px;flex-shrink:0}
+    .disclaimer-inline{background:#eef5fb;border-color:#cfe0ef;color:#40546b}
+    html[data-theme="dark"] .disclaimer-inline{background:#162332;border-color:#2c4057;color:#c9d7e8}
+    html[data-theme="dark"] .notice-banner{background:#2a2414;border-color:#4a3f1f;color:#eadcae}
+    .info-grid,.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:26px}
+    .info-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-sm);transition:all var(--transition)}
+    .info-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+    .info-card-icon{width:54px;height:54px;border-radius:14px;background:var(--gold-soft);color:#9a7a10;display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin-bottom:16px}
+    html[data-theme="dark"] .info-card-icon{background:#2a2414;color:var(--gold-light)}
+    .info-card h3{font-size:1.08rem;color:var(--navy);margin-bottom:8px}
+    .info-card p{color:var(--muted);font-size:.92rem;line-height:1.75}
+    html[data-theme="dark"] .info-card h3{color:#f2f6fa}
+    /* Detail page */
+    .detail-layout{display:grid;grid-template-columns:1fr 300px;gap:28px;align-items:start}
+    .detail-card{padding:30px}
+    .detail-meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+    .detail-section{padding:18px 0;border-bottom:1px solid var(--border-light)}
+    .detail-section:last-of-type{border-bottom:none}
+    .detail-section h2{color:var(--navy);font-size:1.18rem;margin-bottom:10px}
+    html[data-theme="dark"] .detail-section h2{color:#f2f6fa}
+    .detail-section p{color:#465569;line-height:1.9;font-size:.96rem}
+    html[data-theme="dark"] .detail-section p{color:#cbd7e6}
+    .callout{background:#f7f9fc;border-color:#dfe7f0;color:#3e4c5f;margin-top:8px}
+    html[data-theme="dark"] .callout{background:#172231;border-color:#2c3c51;color:#d4dfec}
+    .callout-gold{background:#fff9e9;border-color:#ecddaa;color:#5d4c16}
+    html[data-theme="dark"] .callout-gold{background:#2a2414;border-color:#4c4221;color:#ebdcae}
+    .detail-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+    .external-link{font-weight:700;color:#9a7a10;text-decoration:underline;word-break:break-word}
+    .muted-note{color:var(--muted);font-size:.86rem;line-height:1.75;display:flex;gap:8px;align-items:flex-start}
+    .muted-note i{color:#9a7a10;margin-top:3px}
+    .related-links{display:flex;flex-direction:column;gap:10px}
+    .related-links a{font-size:.9rem;font-weight:600;color:var(--navy);display:flex;gap:9px;align-items:flex-start;line-height:1.6}
+    .related-links a i{color:#9a7a10;margin-top:4px;font-size:.75rem}
+    html[data-theme="dark"] .related-links a{color:#dce8f6}
+    /* Complaints */
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--border);margin-bottom:24px}
+    .tab-btn{padding:12px 18px;font-weight:700;font-size:.9rem;color:var(--muted);border-bottom:3px solid transparent;display:inline-flex;align-items:center;gap:8px}
+    .tab-btn:hover{color:var(--navy);background:#f6f9fc}
+    .tab-btn.active{color:#9a7a10;border-color:var(--gold)}
+    html[data-theme="dark"] .tab-btn{color:#b9c6d6}
+    html[data-theme="dark"] .tab-btn.active{color:#f0d67a}
+    .guide-header{display:flex;gap:18px;align-items:flex-start;padding-bottom:20px;border-bottom:1px solid var(--border-light);margin-bottom:22px}
+    .guide-icon{width:58px;height:58px;border-radius:15px;background:var(--gold-soft);color:#9a7a10;display:flex;align-items:center;justify-content:center;font-size:1.35rem;flex-shrink:0}
+    .guide-header h2{font-size:1.35rem;color:var(--navy);margin-bottom:6px}
+    .guide-header p{color:var(--muted);font-size:.94rem;line-height:1.75}
+    html[data-theme="dark"] .guide-header h2{color:#f2f6fa}
+    .stepper{display:flex;flex-direction:column;gap:0;margin-bottom:24px}
+    .stepper-item{display:grid;grid-template-columns:42px 1fr;gap:16px;position:relative;padding-bottom:24px}
+    .stepper-item:last-child{padding-bottom:0}
+    .stepper-marker{position:relative;display:flex;justify-content:center}
+    .stepper-num{width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;z-index:2}
+    .stepper-line{position:absolute;top:32px;bottom:-24px;width:2px;background:#dbe4ee;z-index:1}
+    .stepper-item:last-child .stepper-line{display:none}
+    .stepper-content h3{font-size:1rem;color:var(--navy);margin-bottom:5px}
+    .stepper-content p{color:var(--muted);font-size:.92rem;line-height:1.8}
+    html[data-theme="dark"] .stepper-content h3{color:#f2f6fa}
+    .checklist-box{background:#f7fafc;border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:18px}
+    html[data-theme="dark"] .checklist-box{background:#131e2d;border-color:#2b3a4f}
+    .checklist-box h3{font-size:1rem;color:var(--navy);margin-bottom:5px}
+    html[data-theme="dark"] .checklist-box h3{color:#f2f6fa}
+    .checklist-box ul{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 18px;margin-top:14px}
+    .checklist-box li{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;color:#465466;line-height:1.65}
+    .checklist-box li i{color:#2f9e6a;margin-top:3px}
+    html[data-theme="dark"] .checklist-box li{color:#cbd7e6}
+    /* Quiz */
+    .quiz-setup{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:start}
+    .content-card{padding:28px}
+    .page-card-title{font-size:1.3rem;color:var(--navy);margin-bottom:8px}
+    .page-card-sub{color:var(--muted);font-size:.93rem;line-height:1.8;margin-bottom:20px}
+    html[data-theme="dark"] .page-card-title{color:#f2f6fa}
+    .quiz-option-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .quiz-cat-card{text-align:left;border:1px solid var(--border);border-radius:12px;padding:18px;background:#fafbfd;transition:all var(--transition)}
+    .quiz-cat-card:hover{border-color:#d7bd6e;transform:translateY(-2px)}
+    .quiz-cat-card.selected{border-color:var(--gold);background:#fff9e8;box-shadow:0 0 0 2px rgba(201,162,39,.13)}
+    html[data-theme="dark"] .quiz-cat-card{background:#131e2d}
+    html[data-theme="dark"] .quiz-cat-card.selected{background:#2a2414}
+    .quiz-cat-card h3{font-size:.98rem;color:var(--navy);margin-bottom:5px}
+    .quiz-cat-card p{font-size:.82rem;color:var(--muted);line-height:1.6}
+    html[data-theme="dark"] .quiz-cat-card h3{color:#f2f6fa}
+    .quiz-shell{max-width:900px;margin:0 auto}
+    .quiz-topbar{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+    .quiz-progress-wrap{flex:1;min-width:260px}
+    .quiz-progress-meta{display:flex;justify-content:space-between;font-size:.84rem;font-weight:700;color:var(--muted);margin-bottom:8px}
+    .quiz-progress{height:9px;background:#e8eef5;border-radius:999px;overflow:hidden}
+    .quiz-progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),#e0c866);border-radius:999px;transition:width .25s ease}
+    .timer-box{display:inline-flex;align-items:center;gap:9px;padding:9px 14px;border-radius:999px;background:#eef5fb;color:var(--navy);font-size:.84rem;font-weight:700}
+    .timer-box.warning{background:#fff4d6;color:#8a6a10}
+    .timer-box.danger{background:#fdecea;color:#b33c30}
+    .timer-box i{font-size:.9rem}
+    .quiz-question-meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+    .quiz-question{font-size:1.25rem;line-height:1.7;color:var(--navy);margin-bottom:22px}
+    html[data-theme="dark"] .quiz-question{color:#f2f6fa}
+    .quiz-options{display:grid;gap:12px;margin-bottom:24px}
+    .quiz-option{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--border);border-radius:12px;padding:15px 16px;background:#fafbfd;transition:all var(--transition)}
+    .quiz-option:hover{border-color:#d7bd6e;background:#fffdf5}
+    .quiz-option.selected{border-color:var(--gold);background:#fff8e6;box-shadow:0 0 0 2px rgba(201,162,39,.12)}
+    html[data-theme="dark"] .quiz-option{background:#131e2d}
+    html[data-theme="dark"] .quiz-option.selected{background:#2a2414}
+    .quiz-option-letter{width:30px;height:30px;border-radius:8px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;flex-shrink:0}
+    .quiz-option-text{font-size:.94rem;line-height:1.65;color:#3f4d5f}
+    html[data-theme="dark"] .quiz-option-text{color:#d8e3f0}
+    .quiz-actions{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    .score-card{display:grid;grid-template-columns:190px 1fr;gap:30px;align-items:center;padding:14px 0}
+    .score-ring{width:180px;height:180px;border-radius:50%;background:conic-gradient(var(--gold) 0deg,#e6edf5 0deg);display:flex;align-items:center;justify-content:center}
+    .score-ring-inner{width:140px;height:140px;border-radius:50%;background:var(--white);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+    .score-value{font-family:var(--heading);font-size:2.2rem;font-weight:700;color:var(--navy)}
+    .score-label{font-size:.84rem;color:var(--muted);font-weight:600}
+    html[data-theme="dark"] .score-ring-inner{background:#151f2d}
+    html[data-theme="dark"] .score-value{color:#f2f6fa}
+    .score-info h2{font-family:var(--heading);font-size:1.8rem;color:var(--navy);margin-bottom:8px}
+    html[data-theme="dark"] .score-info h2{color:#f2f6fa}
+    .score-info>p{color:var(--muted);line-height:1.8;font-size:.95rem}
+    .result-badge{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a1a1a;padding:7px 14px;border-radius:999px;font-size:.85rem;font-weight:800}
+    .score-stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}
+    .score-stat{background:#f4f7fb;border:1px solid var(--border);border-radius:10px;padding:10px 18px;min-width:90px;text-align:center}
+    html[data-theme="dark"] .score-stat{background:#131e2d}
+    .score-stat .num{font-size:1.25rem;font-weight:800;color:var(--navy)}
+    .score-stat .lbl{font-size:.75rem;color:var(--muted);font-weight:600}
+    html[data-theme="dark"] .score-stat .num{color:#f2f6fa}
+    .divider{border:none;border-top:1px solid var(--border);margin:24px 0}
+    .review-list{display:flex;flex-direction:column;gap:14px}
+    .review-item{border:1px solid var(--border);border-left:4px solid #2f9e6a;border-radius:10px;padding:16px;background:#fbfdfc}
+    .review-item.wrong{border-left-color:#c75b52;background:#fffafa}
+    html[data-theme="dark"] .review-item{background:#131e2d}
+    html[data-theme="dark"] .review-item.wrong{background:#21181b}
+    .review-q{font-weight:700;color:var(--navy);line-height:1.65;margin-bottom:6px}
+    html[data-theme="dark"] .review-q{color:#f2f6fa}
+    .review-a{font-size:.82rem;color:var(--muted)}
+    .option-review{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:.86rem;color:#4c5a6c}
+    .option-review.is-correct{color:#1f7a56;font-weight:700}
+    .option-review.is-wrong{color:#b0473e;font-weight:700}
+    .option-review.is-user{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+    .review-explanation{margin-top:12px;padding:12px;border-radius:8px;background:#f1f6fb;color:#465569;font-size:.86rem;line-height:1.75}
+    html[data-theme="dark"] .review-explanation{background:#101a28;color:#cbd7e6}
+    /* About/contact */
+    .team-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:28px 20px;text-align:center;box-shadow:var(--shadow-sm)}
+    .team-avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--navy),#1d4c7d);color:#f0d67a;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:800;margin:0 auto 14px}
+    .team-card h3{font-size:1.05rem;color:var(--navy);margin-bottom:4px}
+    .team-card p{font-size:.86rem;color:var(--muted);margin-bottom:12px}
+    html[data-theme="dark"] .team-card h3{color:#f2f6fa}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .form-group{margin-bottom:16px;display:flex;flex-direction:column;gap:8px}
+    .form-label{font-size:.86rem;font-weight:700;color:#465467}
+    html[data-theme="dark"] .form-label{color:#c8d5e5}
+    .form-textarea{min-height:130px;resize:vertical}
+    .form-help{font-size:.76rem;color:var(--muted);text-align:right}
+    .about-meta-row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px dashed var(--border);font-size:.9rem}
+    .about-meta-label{color:var(--muted);font-weight:600;flex-shrink:0}
+    .about-meta-value{color:var(--navy);font-weight:700;text-align:right}
+    html[data-theme="dark"] .about-meta-value{color:#f2f6fa}
+    .contact-success{display:none;background:#eaf8f1;border-color:#bfe6ce;color:#1f6a4a;margin-top:18px}
+    .contact-success.show{display:flex}
+    .contact-success i{color:#2f9e6a}
+    /* Search overlay */
+    .search-overlay{position:fixed;inset:0;background:rgba(5,15,30,.7);backdrop-filter:blur(4px);z-index:2000;display:none;align-items:flex-start;padding:70px 20px 30px;overflow-y:auto}
+    .search-overlay.open{display:flex}
+    .search-overlay-inner{width:min(100%,900px);background:var(--white);border-radius:20px;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.35);margin:0 auto}
+    .search-overlay-header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:20px}
+    .search-overlay-title{font-family:var(--heading);font-size:1.5rem;color:var(--navy);display:flex;align-items:center;gap:10px}
+    .search-overlay-title i{color:var(--gold)}
+    .search-overlay-sub{color:var(--muted);font-size:.86rem;margin-top:5px}
+    html[data-theme="dark"] .search-overlay-title{color:#f2f6fa}
+    .search-overlay-input-wrap{display:flex;align-items:center;gap:10px;background:#f5f8fb;border:1px solid var(--border);border-radius:12px;padding:8px 12px}
+    html[data-theme="dark"] .search-overlay-input-wrap{background:#101724}
+    .search-input-icon{color:#8290a2;flex-shrink:0}
+    .search-overlay-input{flex:1;min-width:0;border:none;outline:none;background:transparent;padding:12px 4px;font-size:1rem;color:var(--text)}
+    html[data-theme="dark"] .search-overlay-input{color:#e6edf7}
+    .search-suggestions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0 22px;color:var(--muted);font-size:.82rem}
+    .suggestion-chip{padding:7px 12px;border-radius:999px;background:#eef3f8;color:var(--navy);font-size:.78rem;font-weight:600;transition:all var(--transition)}
+    .suggestion-chip:hover{background:var(--gold);color:#111}
+    html[data-theme="dark"] .suggestion-chip{background:#1e2a3a;color:#dce7f4}
+    .search-results{display:flex;flex-direction:column;gap:12px}
+    .search-empty{text-align:center;padding:34px 16px;color:var(--muted)}
+    .search-empty>i{font-size:2rem;color:#a9b5c4;display:block;margin-bottom:10px}
+    .search-empty strong{display:block;color:var(--navy);font-size:1.1rem;margin-bottom:6px}
+    html[data-theme="dark"] .search-empty strong{color:#f2f6fa}
+    .search-empty p{max-width:520px;margin:0 auto;line-height:1.7}
+    .inline-suggestion{display:inline}
+    .search-meta{font-size:.84rem;color:var(--muted);margin-bottom:4px}
+    .search-result-item{display:flex;gap:14px;align-items:flex-start;padding:14px;border:1px solid var(--border);border-radius:12px;background:#fbfcfe}
+    html[data-theme="dark"] .search-result-item{background:#131e2d}
+    .search-result-icon{width:40px;height:40px;border-radius:10px;background:var(--gold-soft);color:#9a7a10;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .search-result-body{min-width:0}
+    .search-result-type{font-size:.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px}
+    .search-result-title{display:block;font-weight:700;color:var(--navy);line-height:1.45}
+    .search-result-snippet{color:var(--muted);font-size:.84rem;line-height:1.65;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .search-hl{background:#ffe9a8;color:#5f4810;padding:0 2px;border-radius:3px}
+    /* Chatbot/toasts/back-to-top */
+    .back-to-top{position:fixed;right:22px;bottom:96px;width:46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateY(12px);transition:all var(--transition);z-index:600}
+    .back-to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+    .back-to-top:hover{background:var(--gold);color:#111}
+    .chatbot{position:fixed;right:22px;bottom:24px;z-index:700;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+    .chatbot-toggle{display:inline-flex;align-items:center;gap:9px;background:var(--gold);color:#1a1a1a;border-radius:999px;padding:13px 20px;font-weight:800;box-shadow:0 10px 30px rgba(201,162,39,.38);transition:all var(--transition)}
+    .chatbot-toggle:hover{transform:translateY(-2px);background:#d7b43e}
+    .chatbot-toggle-label{font-size:.9rem}
+    .chatbot-window{width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 110px));background:var(--white);border:1px solid var(--border);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.28);display:none;flex-direction:column;overflow:hidden}
+    .chatbot-window.open{display:flex}
+    .chatbot-header{background:var(--navy);color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+    .chatbot-header-info{display:flex;gap:11px;align-items:flex-start}
+    .chatbot-avatar{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.1);color:var(--gold);display:flex;align-items:center;justify-content:center}
+    .chatbot-title{font-weight:800;font-size:.94rem}
+    .chatbot-status{font-size:.72rem;color:#c9d8e9;margin-top:2px;display:flex;align-items:center;gap:6px}
+    .status-dot{width:7px;height:7px;border-radius:50%;background:#53d08f}
+    .chatbot-close{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.1);color:#fff;display:flex;align-items:center;justify-content:center}
+    .chatbot-close:hover{background:rgba(255,255,255,.2)}
+    .chatbot-messages{flex:1;overflow-y:auto;padding:16px;background:var(--offwhite);display:flex;flex-direction:column;gap:10px}
+    .chat-msg{max-width:88%;padding:10px 13px;border-radius:14px;font-size:.86rem;line-height:1.7;word-break:break-word}
+    .chat-msg.bot{align-self:flex-start;background:var(--white);border:1px solid var(--border);border-top-left-radius:4px}
+    .chat-msg.user{align-self:flex-end;background:var(--navy);color:#fff;border-top-right-radius:4px}
+    .chat-msg p{margin:0 0 8px}.chat-msg p:last-child{margin-bottom:0}
+    .chat-link{color:#9a7a10;font-weight:600;text-decoration:underline}
+    .chat-msg.user .chat-link{color:#f0d67a}
+    .chatbot-suggestions{display:flex;gap:7px;flex-wrap:wrap;padding:10px 12px;border-top:1px solid var(--border);background:var(--white)}
+    .suggestion-btn{padding:6px 10px;border-radius:999px;background:#eef3f8;color:var(--navy);font-size:.72rem;font-weight:600}
+    .suggestion-btn:hover{background:var(--gold);color:#111}
+    html[data-theme="dark"] .suggestion-btn{background:#1e2a3a;color:#dce7f4}
+    .chatbot-disclaimer{display:flex;gap:8px;align-items:flex-start;padding:9px 13px;background:#fff8e6;color:#7c6720;font-size:.71rem;line-height:1.5}
+    .chatbot-input-area{display:flex;gap:8px;padding:10px;border-top:1px solid var(--border);background:var(--white)}
+    .chatbot-input{flex:1;min-width:0;border:1px solid var(--border);border-radius:10px;padding:10px 12px;outline:none;font-size:.86rem;background:var(--white);color:var(--text)}
+    .chatbot-input:focus{border-color:var(--gold)}
+    .chatbot-send{width:42px;height:42px;border-radius:10px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .chatbot-send:hover{background:var(--gold);color:#111}
+    .toast-container{position:fixed;right:22px;top:22px;z-index:3000;display:flex;flex-direction:column;gap:10px}
+    .toast{background:var(--navy);color:#fff;padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);font-size:.86rem;font-weight:600;max-width:340px;animation:toastIn .25s ease}
+    .toast.warn{background:#9a7a10}.toast.error{background:#b33c30}.toast.success{background:#1f8f5f}
+    @keyframes toastIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+    /* Reveal */
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+    .reveal.visible{opacity:1;transform:none}
+    /* Responsive */
+    @media (max-width:1100px){
+      .nav-links a{padding:8px;font-size:.84rem}.nav-menu{gap:10px}.brand-tagline{display:none}
+      .category-grid,.card-grid,.situation-grid,.info-grid,.team-grid{grid-template-columns:repeat(2,1fr)}
+      .rights-grid,.centre-grid,.resource-list-grid{grid-template-columns:repeat(2,1fr)}
+      .footer-grid{grid-template-columns:1fr 1fr}
+      .detail-layout{grid-template-columns:1fr}.detail-aside{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.detail-aside .aside-card{margin-bottom:0}
+    }
+    @media (max-width:980px){
+      .nav-toggle{display:flex}
+      .nav-menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--white);padding:18px 24px;flex-direction:column;align-items:stretch;box-shadow:0 16px 30px rgba(11,37,69,.15);max-height:calc(100vh - 120px);overflow-y:auto}
+      html[data-theme="dark"] .nav-menu{background:#121b28}
+      .nav-menu.open{display:flex}
+      .nav-links{flex-direction:column;align-items:stretch}.nav-links a{padding:12px 14px}.nav-actions{margin-left:0;margin-top:10px}
+      .hero-inner,.split-layout,.faq-layout,.quiz-setup,.quiz-cta,.score-card{grid-template-columns:1fr}
+      .hero-visual{min-height:280px;order:-1}.hero{padding-top:30px}.hero-scroll{display:none}
+      .rights-layout{grid-template-columns:1fr}.sidebar{position:static;display:grid;grid-template-columns:repeat(2,1fr)}
+      .cta-band-inner{flex-direction:column;align-items:flex-start}
+      .quiz-visual-card{margin:0 auto;max-width:100%}
+    }
+    @media (max-width:700px){
+      .container{width:min(100% - 28px,var(--max))}
+      .topbar-inner{justify-content:center;text-align:center}.topbar-left{width:100%;justify-content:center}.topbar-right{width:100%;justify-content:center}
+      .hero-search{flex-direction:column}.hero-search-select-wrap{min-width:0}.hero-search-btn{width:100%;justify-content:center}
+      .hero-actions{flex-direction:column}.hero-actions .btn{width:100%;justify-content:center}
+      .hero-trust{flex-direction:column;gap:8px}
+      .hero-visual-card{width:min(100%,330px)}.hero-visual-pill{font-size:.7rem;padding:7px 10px}
+      .stats-grid,.category-grid,.card-grid,.situation-grid,.info-grid,.team-grid,.rights-grid,.centre-grid,.resource-list-grid,.footer-grid,.detail-aside,.form-grid,.quiz-option-cards,.checklist-box ul{grid-template-columns:1fr}
+      .section{padding:52px 0}.section-title{font-size:1.7rem}
+      .results-bar{align-items:flex-start}.filter-bar{padding:14px}.filter-group{min-width:100%}
+      .detail-card,.content-card,.info-panel,.sidebar-card{padding:20px}
+      .score-card{grid-template-columns:1fr;text-align:center}.score-ring{margin:0 auto}.score-stats{justify-content:center}
+      .quiz-actions{flex-direction:column}.quiz-actions>div{width:100%}.quiz-actions>div .btn{flex:1;justify-content:center}
+      .footer-bottom-inner{flex-direction:column;text-align:center}
+      .search-overlay{padding:12px}.search-overlay-inner{padding:18px}.search-overlay-input-wrap{flex-wrap:wrap}.search-overlay-input-wrap .btn{width:100%;justify-content:center}
+      .chatbot{right:12px;bottom:12px}.chatbot-window{height:min(540px,calc(100vh - 90px))}
+      .back-to-top{right:14px;bottom:82px}
+      .toast-container{right:12px;top:12px;left:12px}.toast{max-width:none}
+    }
+    @media print{
+      .site-header,.site-footer,.chatbot,.back-to-top,.no-print,.toast-container,.search-overlay{display:none!important}
+      body{background:#fff;color:#000}.section{padding:0}.page-hero{background:#fff;color:#000}.page-hero-title,.page-hero-text{color:#000}
+      .detail-card,.content-card{border:none;box-shadow:none}
+    }
+  </style>
+  <script src="frontend.js"></script>
+</body>
+</html>

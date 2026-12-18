@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/head :: head('Free Legal Aid')}"></head>
+<body>
+<a class="skip-link" href="#mainContent">Skip to main content</a>
+<th:block th:replace="~{fragments/header :: siteHeader}"></th:block>
+
+<main id="mainContent">
+    <section class="page-hero">
+        <div class="container page-hero-inner">
+            <p class="eyebrow"><span class="eyebrow-line"></span><span>Free Legal Aid</span></p>
+            <h1 class="page-hero-title">Free legal help for eligible citizens</h1>
+            <p class="page-hero-text">Learn what free legal aid means, who may qualify under the law, and how to find the nearest Legal Services Authority through official sources.</p>
+            <div class="page-hero-meta">
+                <span class="meta-pill"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> NALSA / SLSA / DLSA</span>
+                <span class="meta-pill"><i class="fa-solid fa-indian-rupee-sign" aria-hidden="true"></i> Free for eligible persons</span>
+                <span class="meta-pill"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Eligibility decided by the Authority</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="breadcrumb-bar">
+        <div class="container">
+            <nav aria-label="Breadcrumb">
+                <ol class="breadcrumb">
+                    <li><a th:href="@{/}">Home</a></li>
+                    <li class="current" aria-current="page">Free Legal Aid</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <p class="eyebrow"><span class="eyebrow-line"></span><span>Understanding Legal Aid</span></p>
+                <h2 class="section-title">What is free legal aid?</h2>
+                <p class="section-subtitle">Free legal aid means providing legal services at no cost to eligible persons so that access to justice is not denied because of financial or other disadvantages. In India, this is organised under the Legal Services Authorities Act, 1987.</p>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-card reveal">
+                    <div class="info-card-icon"><i class="fa-solid fa-gavel" aria-hidden="true"></i></div>
+                    <h3>Legal advice &amp; guidance</h3>
+                    <p>Legal Services Authorities can provide legal advice and guidance on legal matters to eligible persons, as per the scheme and the Act.</p>
+                </div>
+                <div class="info-card reveal">
+                    <div class="info-card-icon"><i class="fa-solid fa-user-tie" aria-hidden="true"></i></div>
+                    <h3>Legal representation</h3>
+                    <p>Eligible persons may receive legal representation for proceedings, subject to the rules and decision of the concerned Legal Services Authority.</p>
+                </div>
+                <div class="info-card reveal">
+                    <div class="info-card-icon"><i class="fa-solid fa-people-group" aria-hidden="true"></i></div>
+                    <h3>Awareness &amp; Lok Adalats</h3>
+                    <p>Legal Services Authorities also conduct legal awareness programmes and organise Lok Adalats, among other functions under the Act.</p>
+                </div>
+            </div>
+
+            <div class="disclaimer-inline mt-24">
+                <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                <p><strong>Important:</strong> This portal provides general information only. It does <strong>not</strong> decide eligibility for legal aid and does <strong>not</strong> connect users with lawyers. The concerned Legal Services Authority determines eligibility under the law.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-soft">
+        <div class="container split-layout">
+            <div class="reveal">
+                <p class="eyebrow"><span class="eyebrow-line"></span><span>Who May Qualify</span></p>
+                <h2 class="section-title">Who can apply for free legal aid?</h2>
+                <p class="section-lead">Section 12 of the Legal Services Authorities Act, 1987 lists categories of persons who may be entitled to legal services. The concerned authority verifies eligibility.</p>
+                <ul class="check-list">
+                    <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span>A member of a Scheduled Caste or Scheduled Tribe</span></li>
+                    <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span>A victim of trafficking in human beings or <em>begar</em> (as referred to in Article 23 of the Constitution)</span></li>
+                    <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span>A woman or a child</span></li>
+                    <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span>A person with disability (as defined in the law)</span></li>
+                    <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span>A person affected by certain disasters/industrial circumstances (as specified in the Act)</span></li>
+                    <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span>An industrial workman, a person in custody, and others covered by Section 12 (including persons with limited income, subject to conditions)</span></li>
+                </ul>
+                <p class="text-muted" style="font-size:0.9rem; line-height:1.8;"><strong>Note:</strong> This is a simplified awareness summary. For the full and official list/conditions, see the Legal Services Authorities Act, 1987 on India Code or visit NALSA.</p>
+                <div class="btn-row mt-16">
+                    <a href="https://www.indiacode.nic.in/handle/123456789/19023" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Read the Act on India Code <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+            </div>
+
+            <div class="content-card reveal">
+                <h3 class="page-card-title" style="font-size:1.3rem;">How to approach NALSA / SLSA / DLSA</h3>
+                <p class="page-card-sub">General steps. Actual process may vary by authority — always check the official website.</p>
+                <div class="steps-list">
+                    <div class="step-item">
+                        <div class="step-num">1</div>
+                        <div class="step-body">
+                            <h3>Identify the nearest authority</h3>
+                            <p>Find your State Legal Services Authority (SLSA) or District Legal Services Authority (DLSA) / Taluk Legal Services Committee using official websites.</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">2</div>
+                        <div class="step-body">
+                            <h3>Contact and ask about the process</h3>
+                            <p>Call or visit the office (verify contact details on the official site). Explain your situation and ask about free legal aid application.</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">3</div>
+                        <div class="step-body">
+                            <h3>Submit application &amp; documents</h3>
+                            <p>Fill the application form as required by the authority and provide supporting documents (identity, income/eligibility proof as applicable). [Verify exact requirements on the official site.]</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">4</div>
+                        <div class="step-body">
+                            <h3>Authority reviews eligibility</h3>
+                            <p>The Legal Services Authority reviews the request and decides eligibility as per the Act. This portal does not make that decision.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="find-nearest">
+        <div class="container">
+            <div class="section-header-row">
+                <div>
+                    <p class="eyebrow"><span class="eyebrow-line"></span><span>Find Help Near You</span></p>
+                    <h2 class="section-title">Find the nearest Legal Services Authority</h2>
+                    <p class="section-subtitle">Use the official NALSA/SLSA websites for the most accurate and up-to-date office contacts. The directory below includes sample/placeholder listings for demo purposes.</p>
+                </div>
+            </div>
+
+            <div class="content-card mb-24 reveal">
+                <div class="btn-row" style="justify-content: space-between;">
+                    <div>
+                        <h3 class="page-card-title" style="font-size:1.2rem; margin-bottom:6px;">Go to the official NALSA website</h3>
+                        <p class="text-muted" style="margin:0; font-size:0.92rem;">Find state/district legal services authorities, schemes, and official contact information.</p>
+                    </div>
+                    <a href="https://nalsa.gov.in/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Open NALSA Website
+                    </a>
+                </div>
+            </div>
+
+            <!-- Directory filters -->
+            <div class="filter-bar reveal">
+                <div class="filter-group">
+                    <label for="stateFilter">State</label>
+                    <select id="stateFilter" class="filter-select">
+                        <option value="All">All states</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Karnataka">Karnataka</option>
+                        <option value="Maharashtra">Maharashtra</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="districtFilter">District / City</label>
+                    <select id="districtFilter" class="filter-select">
+                        <option value="All">All districts</option>
+                        <option value="New Delhi">New Delhi</option>
+                        <option value="Bengaluru">Bengaluru</option>
+                        <option value="Uttara Kannada">Uttara Kannada</option>
+                        <option value="Dakshina Kannada">Dakshina Kannada</option>
+                        <option value="Mumbai">Mumbai</option>
+                    </select>
+                </div>
+                <div class="filter-group" style="flex: 1.2 1 240px;">
+                    <label for="centreSearch">Search by name/type</label>
+                    <input type="text" id="centreSearch" class="filter-input" placeholder="e.g. DLSA, Bhatkal, NALSA...">
+                </div>
+                <div class="filter-actions">
+                    <button type="button" class="btn btn-secondary" id="clearCentreFilters">Clear</button>
+                </div>
+            </div>
+
+            <p class="results-count mb-16"><strong id="centreCount" th:text="${#lists.size(centres)}">0</strong> centre(s) shown</p>
+
+            <div class="directory-grid" id="centreGrid">
+                <article class="centre-card reveal" th:each="c : ${centres}"
+                         th:attr="data-state=${c.state},data-district=${c.district},data-name=${c.name},data-type=${c.type}">
+                    <div class="centre-card-header">
+                        <div>
+                            <h3 class="centre-name" th:text="${c.name}">Centre name</h3>
+                            <div class="centre-type" th:text="${c.type} + ' • ' + ${c.state}">Type</div>
+                        </div>
+                        <span class="badge" th:text="${c.type}">Type</span>
+                    </div>
+                    <div class="centre-meta">
+                        <div class="centre-meta-row">
+                            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                            <span><span th:text="${c.address}">Address</span><br><span style="font-size:0.82rem;" th:text="${c.district} + ', ' + ${c.state}">District, State</span></span>
+                        </div>
+                        <div class="centre-meta-row">
+                            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                            <span>
+                                <a th:if="${c.phone != null and !#strings.contains(c.phone,'Verify')}" th:href="'tel:' + ${c.phone}" th:text="${c.phone}" class="call-btn"></a>
+                                <span th:if="${c.phone == null or #strings.contains(c.phone,'Verify')}" th:text="${c.phone}">[Verify on official website]</span>
+                            </span>
+                        </div>
+                        <div class="centre-meta-row">
+                            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                            <span>
+                                <a th:if="${c.email != null and !#strings.contains(c.email,'Verify')}" th:href="'mailto:' + ${c.email}" th:text="${c.email}"></a>
+                                <span th:if="${c.email == null or #strings.contains(c.email,'Verify')}" th:text="${c.email}">[Verify on official website]</span>
+                            </span>
+                        </div>
+                        <div class="centre-meta-row">
+                            <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                            <a th:href="${c.website}" target="_blank" rel="noopener noreferrer" th:text="${c.website}">Website</a>
+                        </div>
+                        <div class="centre-meta-row">
+                            <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                            <span th:text="${c.timings}">Timings</span>
+                        </div>
+                    </div>
+                    <div class="sample-flag" th:if="${c.sample}">
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                        <span>Sample listing for demo. Verify address/contact on the official website.</span>
+                    </div>
+                </article>
+            </div>
+
+            <div class="no-results mt-24" id="centreNoResults" style="display:none;">
+                <i class="fa-regular fa-face-frown" aria-hidden="true"></i>
+                <h3>No centres match your filter</h3>
+                <p>Try a different state/district or clear filters. For accurate local contacts, use the official NALSA/SLSA website.</p>
+            </div>
+
+            <div class="disclaimer-inline mt-24">
+                <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                <p><strong>Directory note:</strong> Some listings above are clearly marked as sample/demo placeholders. Addresses, phone numbers, emails, and timings can change — always verify on the official NALSA/SLSA/DLSA website before contacting or visiting.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<th:block th:replace="~{fragments/footer :: siteFooter}"></th:block>
+
+<script th:src="@{/js/main.js}"></script>
+<script th:src="@{/js/search.js}"></script>
+<script th:src="@{/js/chatbot.js}"></script>
+<script>
+    // Legal Aid directory filter (client-side)
+    (function () {
+        const state = document.getElementById('stateFilter');
+        const district = document.getElementById('districtFilter');
+        const search = document.getElementById('centreSearch');
+        const clear = document.getElementById('clearCentreFilters');
+        const cards = Array.from(document.querySelectorAll('.centre-card'));
+        const count = document.getElementById('centreCount');
+        const noResults = document.getElementById('centreNoResults');
+        if (!cards.length) return;
+
+        function norm(s) { return (s || '').toLowerCase().trim(); }
+
+        function apply() {
+            const s = state ? state.value : 'All';
+            const d = district ? district.value : 'All';
+            const q = norm(search ? search.value : '');
+            let visible = 0;
+            cards.forEach(card => {
+                const cs = card.getAttribute('data-state') || '';
+                const cd = card.getAttribute('data-district') || '';
+                const hay = norm((card.getAttribute('data-name') || '') + ' ' + (card.getAttribute('data-type') || '') + ' ' + cs + ' ' + cd);
+                const ok = (s === 'All' || cs === s) && (d === 'All' || cd === d) && (!q || hay.indexOf(q) !== -1);
+                card.style.display = ok ? '' : 'none';
+                if (ok) visible++;
+            });
+            if (count) count.textContent = String(visible);
+            if (noResults) noResults.style.display = visible === 0 ? 'block' : 'none';
+        }
+
+        [state, district].forEach(el => { if (el) el.addEventListener('change', apply); });
+        if (search) { let t; search.addEventListener('input', function () { clearTimeout(t); t = setTimeout(apply, 150); }); }
+        if (clear) clear.addEventListener('click', function () {
+            if (state) state.value = 'All';
+            if (district) district.value = 'All';
+            if (search) search.value = '';
+            apply();
+        });
+    })();
+</script>
+</body>
+</html>

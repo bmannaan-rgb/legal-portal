@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/head :: head('About & Contact')}"></head>
+<body>
+<a class="skip-link" href="#mainContent">Skip to main content</a>
+<th:block th:replace="~{fragments/header :: siteHeader}"></th:block>
+
+<main id="mainContent">
+    <section class="page-hero">
+        <div class="container page-hero-inner">
+            <p class="eyebrow"><span class="eyebrow-line"></span><span>About the Portal</span></p>
+            <h1 class="page-hero-title">Legal awareness for every citizen</h1>
+            <p class="page-hero-text">This portal was created as an educational mini-project to make basic legal rights and free legal-aid information easy to understand and easy to find.</p>
+        </div>
+    </section>
+
+    <div class="breadcrumb-bar">
+        <div class="container">
+            <nav aria-label="Breadcrumb">
+                <ol class="breadcrumb">
+                    <li><a th:href="@{/}">Home</a></li>
+                    <li class="current" aria-current="page">About</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container split-layout">
+            <div class="reveal">
+                <p class="eyebrow"><span class="eyebrow-line"></span><span>Our Mission</span></p>
+                <h2 class="section-title">Simple. Reliable. Accessible.</h2>
+                <p class="section-lead">Many people do not know their basic legal rights or where to get free legal help. This portal aims to bridge that gap with clear, verified, beginner-friendly information.</p>
+                <ul class="check-list">
+                    <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span><strong>Awareness first:</strong> explain rights and procedures in plain English.</span></li>
+                    <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span><strong>Official sources:</strong> point users to NALSA, SLSA/DLSA, and India Code for authentic information.</span></li>
+                    <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span><strong>Safe &amp; responsible:</strong> no legal advice, no fake claims, and clear disclaimers.</span></li>
+                    <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span><strong>Accessible design:</strong> responsive, readable, and usable on mobile devices.</span></li>
+                </ul>
+            </div>
+            <div class="content-card reveal">
+                <h3 class="page-card-title" style="font-size:1.35rem;">Project details</h3>
+                <div class="centre-meta" style="gap:14px;">
+                    <div class="centre-meta-row"><i class="fa-solid fa-building-columns" aria-hidden="true"></i><span><strong>Institution:</strong> Anjuman Institute of Technology and Management (AITM), Bhatkal</span></div>
+                    <div class="centre-meta-row"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span><strong>Department:</strong> Computer Science &amp; Engineering (CSE)</span></div>
+                    <div class="centre-meta-row"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i><span><strong>Project:</strong> Legal Aid &amp; Rights Awareness Portal (Java Mini-Project)</span></div>
+                    <div class="centre-meta-row"><i class="fa-solid fa-bullseye" aria-hidden="true"></i><span><strong>Purpose:</strong> Legal awareness and access to official free legal-aid information</span></div>
+                </div>
+                <hr class="section-divider">
+                <p class="muted-note"><i class="fa-solid fa-circle-info" aria-hidden="true" style="color:#a07f12;"></i> This is an educational project. It is not an official government website.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-soft">
+        <div class="container">
+            <div class="section-header section-header-center">
+                <p class="eyebrow"><span class="eyebrow-line"></span><span>The Team</span><span class="eyebrow-line"></span></p>
+                <h2 class="section-title">Project team</h2>
+                <p class="section-subtitle">Developed by CSE students at Anjuman Institute of Technology and Management, Bhatkal.</p>
+            </div>
+
+            <div class="team-grid">
+                <article class="team-card reveal">
+                    <div class="team-avatar">ME</div>
+                    <h3>Mohammed Ehtisham</h3>
+                    <div class="team-role">Team Member</div>
+                    <p class="team-note">CSE, AITM Bhatkal</p>
+                </article>
+                <article class="team-card reveal">
+                    <div class="team-avatar">KR</div>
+                    <h3>Kazi Mohammed Rushaid</h3>
+                    <div class="team-role">Team Member</div>
+                    <p class="team-note">CSE, AITM Bhatkal</p>
+                </article>
+                <article class="team-card reveal">
+                    <div class="team-avatar">MR</div>
+                    <h3>Mohammed Rahil</h3>
+                    <div class="team-role">Team Member</div>
+                    <p class="team-note">CSE, AITM Bhatkal</p>
+                </article>
+                <article class="team-card reveal">
+                    <div class="team-avatar">AM</div>
+                    <h3>Abdul Manan</h3>
+                    <div class="team-role">Team Member</div>
+                    <p class="team-note">CSE, AITM Bhatkal</p>
+                </article>
+            </div>
+
+            <div class="content-card mt-24 reveal" style="max-width: 720px; margin-inline:auto;">
+                <div style="display:flex; gap:18px; align-items:flex-start;">
+                    <div class="team-avatar" style="margin:0; flex-shrink:0; background: #fbf5df; color:#8a6a0a;">SN</div>
+                    <div>
+                        <p class="eyebrow" style="margin-bottom:8px;"><span class="eyebrow-line"></span><span>Project Guide</span></p>
+                        <h3 style="font-size:1.35rem; color:var(--navy); margin-bottom:6px; font-family:var(--font-heading);">Syed Nooreain Sir</h3>
+                        <p class="team-role" style="margin-bottom:8px;">Class Advisor</p>
+                        <p class="muted-note">Anjuman Institute of Technology and Management (AITM), Bhatkal — Department of CSE</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <p class="eyebrow"><span class="eyebrow-line"></span><span>Contact &amp; Official Help</span></p>
+                <h2 class="section-title">Where to get real help</h2>
+                <p class="section-subtitle">This portal does not provide legal advice or case support. For official help, use the channels below.</p>
+            </div>
+
+            <div class="contact-cards">
+                <div class="contact-card reveal">
+                    <div class="contact-card-icon"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></div>
+                    <h3>Legal Services Authorities</h3>
+                    <p>For free legal aid information and applications, contact NALSA/SLSA/DLSA through official websites.</p>
+                    <ul class="mt-16">
+                        <li><a href="https://nalsa.gov.in/" target="_blank" rel="noopener noreferrer">nalsa.gov.in</a></li>
+                        <li><a href="https://karnataka.nalsa.gov.in/" target="_blank" rel="noopener noreferrer">kslsa.kar.nic.in</a> (Karnataka)</li>
+                    </ul>
+                </div>
+                <div class="contact-card reveal">
+                    <div class="contact-card-icon"><i class="fa-solid fa-phone-volume" aria-hidden="true"></i></div>
+                    <h3>Helplines (verify official)</h3>
+                    <ul>
+                        <li><strong>112</strong> — Emergency (All-in-One)</li>
+                        <li><strong>181</strong> — Women Helpline</li>
+                        <li><strong>1930</strong> — Cyber Crime (financial fraud)</li>
+                        <li><strong>15100</strong> — NALSA Legal Aid</li>
+                    </ul>
+                    <p class="mt-16" style="font-size:0.82rem;">Always verify numbers on official websites.</p>
+                </div>
+                <div class="contact-card reveal">
+                    <div class="contact-card-icon"><i class="fa-solid fa-book" aria-hidden="true"></i></div>
+                    <h3>Official law &amp; portals</h3>
+                    <ul>
+                        <li><a href="https://www.indiacode.nic.in/" target="_blank" rel="noopener noreferrer">India Code</a> (laws)</li>
+                        <li><a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a></li>
+                        <li><a href="https://consumerhelpline.gov.in/" target="_blank" rel="noopener noreferrer">consumerhelpline.gov.in</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="disclaimer-inline mt-24">
+                <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                <p><strong>Disclaimer:</strong> This portal provides general legal information for awareness only. It is not legal advice, not a law firm service, and does not connect users with lawyers or decide legal-aid eligibility. For advice about a specific situation, consult a qualified advocate or an authorised Legal Services Authority.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<th:block th:replace="~{fragments/footer :: siteFooter}"></th:block>
+<script th:src="@{/js/main.js}"></script>
+<script th:src="@{/js/search.js}"></script>
+<script th:src="@{/js/chatbot.js}"></script>
+</body>
+</html>

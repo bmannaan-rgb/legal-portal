@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<body>
+<!--
+  Shared site header / navigation.
+  Included in every page via: <th:block th:replace="~{fragments/header :: siteHeader}"></th:block>
+  Expects model attribute: activePage (home, rights, legal-aid, complaints, resources, quiz, faq, about)
+-->
+<header th:fragment="siteHeader" class="site-header" id="siteHeader">
+    <!-- Top utility bar -->
+    <div class="topbar">
+        <div class="container topbar-inner">
+            <div class="topbar-left">
+                <span><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> An awareness initiative for citizens of India</span>
+            </div>
+            <div class="topbar-right">
+                <div class="lang-toggle" aria-label="Language toggle (demo)">
+                    <i class="fa-solid fa-language" aria-hidden="true"></i>
+                    <select id="langSelect" class="lang-select" aria-label="Select language (demo)">
+                        <option value="en" selected>English</option>
+                        <option value="kn">à²•à²¨à³à²¨à²¡</option>
+                        <option value="hi">à¤¹à¤¿à¤¨à¥à¤¦à¥€</option>
+                    </select>
+                    <span class="demo-badge" title="Language toggle is a demo">DEMO</span>
+                </div>
+                <div class="accessibility-tools">
+                    <button class="access-btn" id="fontDecrease" aria-label="Decrease text size" title="Decrease text size">A-</button>
+                    <button class="access-btn" id="fontReset" aria-label="Reset text size" title="Reset text size">A</button>
+                    <button class="access-btn" id="fontIncrease" aria-label="Increase text size" title="Increase text size">A+</button>
+                    <button class="access-btn theme-toggle" id="themeToggle" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle light/dark mode">
+                        <i class="fa-solid fa-moon" id="themeIcon" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main navigation -->
+    <nav class="navbar" aria-label="Primary navigation">
+        <div class="container nav-inner">
+            <a class="brand" th:href="@{/}" aria-label="Legal Aid Portal home">
+                <span class="brand-icon">
+                    <img th:src="@{/images/logo.svg}" src="/images/logo.svg" alt="Legal Aid logo" class="brand-logo" width="28" height="28" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';">
+                    <i class="fa-solid fa-scale-balanced brand-fallback-icon" aria-hidden="true" style="display:none;"></i>
+                </span>
+                <span class="brand-text">
+                    <span class="brand-name">Legal Aid</span>
+                    <span class="brand-tagline">Rights Awareness Portal</span>
+                </span>
+            </a>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <div class="nav-menu" id="navMenu">
+                <ul class="nav-links">
+                    <li><a th:href="@{/}" th:classappend="${activePage == 'home'} ? 'active' : ''">Home</a></li>
+                    <li><a th:href="@{/rights}" th:classappend="${activePage == 'rights'} ? 'active' : ''">Know Your Rights</a></li>
+                    <li><a th:href="@{/legal-aid}" th:classappend="${activePage == 'legal-aid'} ? 'active' : ''">Free Legal Aid</a></li>
+                    <li><a th:href="@{/complaints}" th:classappend="${activePage == 'complaints'} ? 'active' : ''">Complaints</a></li>
+                    <li><a th:href="@{/resources}" th:classappend="${activePage == 'resources'} ? 'active' : ''">Resources</a></li>
+                    <li><a th:href="@{/quiz}" th:classappend="${activePage == 'quiz'} ? 'active' : ''">Quiz</a></li>
+                    <li><a th:href="@{/faq}" th:classappend="${activePage == 'faq'} ? 'active' : ''">FAQ</a></li>
+                    <li><a th:href="@{/about}" th:classappend="${activePage == 'about'} ? 'active' : ''">About</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="icon-btn" id="searchOpenBtn" aria-label="Open search" title="Search this website">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    </button>
+                    <a class="btn btn-primary btn-sm" th:href="@{/legal-aid}">Get Help</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search overlay (works on every page, searches local sample content) -->
+    <div class="search-overlay" id="searchOverlay" aria-hidden="true" role="dialog" aria-label="Site search">
+        <div class="search-overlay-inner">
+            <div class="search-overlay-header">
+                <div>
+                    <h2 class="search-overlay-title"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Search the Portal</h2>
+                    <p class="search-overlay-sub">Searches this website's content (rights, legal aid, resources, FAQs). Not AI.</p>
+                </div>
+                <button class="icon-btn close-search" id="searchCloseBtn" aria-label="Close search">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="search-overlay-input-wrap">
+                <i class="fa-solid fa-magnifying-glass search-input-icon" aria-hidden="true"></i>
+                <input type="text" id="globalSearchInput" class="search-overlay-input" placeholder="Try: fundamental rights, free legal aid, consumer rights..." autocomplete="off" aria-label="Search website content">
+                <button class="btn btn-primary" id="globalSearchBtn">Search</button>
+            </div>
+            <div class="search-suggestions" id="searchSuggestions">
+                <span>Popular:</span>
+                <button class="suggestion-chip" data-query="fundamental rights">Fundamental rights</button>
+                <button class="suggestion-chip" data-query="free legal aid">Free legal aid</button>
+                <button class="suggestion-chip" data-query="consumer rights">Consumer rights</button>
+                <button class="suggestion-chip" data-query="women's rights">Women's rights</button>
+                <button class="suggestion-chip" data-query="legal help Karnataka">Legal help Karnataka</button>
+            </div>
+            <div id="globalSearchResults" class="search-results" aria-live="polite"></div>
+        </div>
+    </div>
+</header>
+</body>
+</html>
+

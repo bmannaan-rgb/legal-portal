@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/head :: head('Something Went Wrong')}"></head>
+<body>
+<a class="skip-link" href="#mainContent">Skip to main content</a>
+<th:block th:replace="~{fragments/header :: siteHeader}"></th:block>
+
+<main id="mainContent" class="error-page">
+    <div class="container">
+        <div class="error-card">
+            <div class="error-icon"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></div>
+            <div class="error-code" th:text="${statusCode} ?: 'Error'">500</div>
+            <h1>Something went wrong</h1>
+            <p>We couldn’t load this page right now. Please try again, or go back to the home page. If the problem continues, check that the server is running correctly.</p>
+            <div class="btn-row" style="justify-content:center;">
+                <a th:href="@{/}" class="btn btn-primary"><i class="fa-solid fa-house" aria-hidden="true"></i> Go to Home</a>
+                <button type="button" class="btn btn-outline" onclick="window.location.reload()"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Try again</button>
+                <a th:href="@{/faq}" class="btn btn-secondary">Visit FAQ</a>
+            </div>
+            <div class="disclaimer-inline mt-24" style="text-align:left;">
+                <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                <p><strong>Note:</strong> This portal provides general legal information only, not legal advice. For official legal aid information, visit <a href="https://nalsa.gov.in/" target="_blank" rel="noopener noreferrer" style="color:#a07f12; font-weight:600;">nalsa.gov.in</a>.</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments/footer :: siteFooter}"></th:block>
+<script th:src="@{/js/main.js}"></script>
+<script th:src="@{/js/search.js}"></script>
+<script th:src="@{/js/chatbot.js}"></script>
+</body>
+</html>

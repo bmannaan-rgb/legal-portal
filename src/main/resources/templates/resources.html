@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/head :: head('Legal Resources & Contacts')}"></head>
+<body>
+<a class="skip-link" href="#mainContent">Skip to main content</a>
+<th:block th:replace="~{fragments/header :: siteHeader}"></th:block>
+
+<main id="mainContent">
+    <section class="page-hero">
+        <div class="container page-hero-inner">
+            <p class="eyebrow"><span class="eyebrow-line"></span><span>Trusted Resources</span></p>
+            <h1 class="page-hero-title">Legal resources &amp; official contacts</h1>
+            <p class="page-hero-text">Access official websites, guidelines, and forms from trusted government sources. Always use official portals for the latest information.</p>
+            <div class="page-hero-meta">
+                <span class="meta-pill"><i class="fa-solid fa-link" aria-hidden="true"></i> Official links</span>
+                <span class="meta-pill"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> Guidelines &amp; forms</span>
+                <span class="meta-pill"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Verify before use</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="breadcrumb-bar">
+        <div class="container">
+            <nav aria-label="Breadcrumb">
+                <ol class="breadcrumb">
+                    <li><a th:href="@{/}">Home</a></li>
+                    <li class="current" aria-current="page">Resources</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <div class="filter-bar reveal">
+                <div class="filter-group" style="flex: 1.4 1 260px;">
+                    <label for="resourceSearch">Search resources</label>
+                    <input type="text" id="resourceSearch" class="filter-input" placeholder="Search by name or keyword...">
+                </div>
+                <div class="filter-group">
+                    <label for="resourceTypeFilter">Type</label>
+                    <select id="resourceTypeFilter" class="filter-select">
+                        <option value="All">All types</option>
+                        <option value="Official Websites">Official Websites</option>
+                        <option value="Guidelines">Guidelines</option>
+                        <option value="Forms">Forms</option>
+                    </select>
+                </div>
+                <div class="filter-actions">
+                    <button type="button" class="btn btn-secondary" id="clearResourceFilters">Clear</button>
+                </div>
+            </div>
+
+            <div class="tabs" role="tablist" aria-label="Resource type">
+                <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="res-all" id="resbtn-all" data-res-tab="All">All</button>
+                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="res-websites" id="resbtn-websites" data-res-tab="Official Websites">Official Websites</button>
+                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="res-guidelines" id="resbtn-guidelines" data-res-tab="Guidelines">Guidelines</button>
+                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="res-forms" id="resbtn-forms" data-res-tab="Forms">Forms</button>
+            </div>
+
+            <p class="results-count mb-16"><strong id="resourceCount" th:text="${#lists.size(resources)}">0</strong> resource(s) shown</p>
+
+            <div class="resource-list-grid" id="resourceGrid">
+                <article class="resource-list-card reveal resource-item" th:each="res : ${resources}"
+                         th:attr="data-category=${res.category},data-title=${res.title},data-desc=${res.description},data-type=${res.typeBadge}">
+                    <div class="resource-list-top">
+                        <span class="resource-icon"><i class="fa-solid" th:classappend="${res.icon}" aria-hidden="true"></i></span>
+                        <span class="badge badge-outline" th:text="${res.typeBadge}">Type</span>
+                    </div>
+                    <div class="mb-8">
+                        <span class="badge" th:text="${res.category}">Category</span>
+                    </div>
+                    <h3 th:text="${res.title}">Resource title</h3>
+                    <p th:text="${res.description}">Description</p>
+                    <a class="card-link" th:href="${res.url}" target="_blank" rel="noopener noreferrer">
+                        Open official source <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                </article>
+            </div>
+
+            <div class="no-results mt-24" id="resourceNoResults" style="display:none;">
+                <i class="fa-regular fa-face-frown" aria-hidden="true"></i>
+                <h3>No resources match your search</h3>
+                <p>Try a different keyword or clear the filters.</p>
+            </div>
+
+            <div class="content-card mt-32 reveal">
+                <div class="split-layout" style="gap:24px; align-items:start;">
+                    <div>
+                        <h2 class="page-card-title" style="font-size:1.4rem;">Important contact note</h2>
+                        <p class="page-card-sub mb-0">Contact details for Legal Services Authorities can change. For the most accurate phone numbers, addresses, and office timings, always check the official NALSA or your State Legal Services Authority website.</p>
+                    </div>
+                    <div>
+                        <div class="aside-links">
+                            <a href="https://nalsa.gov.in/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> NALSA - National Legal Services Authority</a>
+                            <a href="https://karnataka.nalsa.gov.in/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Karnataka State Legal Services Authority (KSLSA)</a>
+                            <a href="https://www.indiacode.nic.in/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> India Code (official laws)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="disclaimer-inline mt-24">
+                <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                <p><strong>Disclaimer:</strong> External links lead to official or public government websites. This portal is not responsible for external content. Use official sources for the latest and most accurate information.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<th:block th:replace="~{fragments/footer :: siteFooter}"></th:block>
+
+<script th:src="@{/js/main.js}"></script>
+<script th:src="@{/js/search.js}"></script>
+<script th:src="@{/js/chatbot.js}"></script>
+<script>
+    (function () {
+        const search = document.getElementById('resourceSearch');
+        const select = document.getElementById('resourceTypeFilter');
+        const clear = document.getElementById('clearResourceFilters');
+        const items = Array.from(document.querySelectorAll('.resource-item'));
+        const count = document.getElementById('resourceCount');
+        const noResults = document.getElementById('resourceNoResults');
+        const tabBtns = Array.from(document.querySelectorAll('[data-res-tab]'));
+        let activeTab = 'All';
+
+        function norm(s) { return (s || '').toLowerCase().trim(); }
+        function apply() {
+            const q = norm(search ? search.value : '');
+            const type = select ? select.value : 'All';
+            // Tab takes precedence if not All; sync with select
+            const cat = activeTab !== 'All' ? activeTab : (type !== 'All' ? type : 'All');
+            let visible = 0;
+            items.forEach(item => {
+                const itemCat = item.getAttribute('data-category') || '';
+                const hay = norm((item.getAttribute('data-title') || '') + ' ' + (item.getAttribute('data-desc') || '') + ' ' + itemCat + ' ' + (item.getAttribute('data-type') || ''));
+                const ok = (cat === 'All' || itemCat === cat) && (!q || hay.indexOf(q) !== -1);
+                item.style.display = ok ? '' : 'none';
+                if (ok) visible++;
+            });
+            if (count) count.textContent = String(visible);
+            if (noResults) noResults.style.display = visible === 0 ? 'block' : 'none';
+        }
+
+        function setTab(tab) {
+            activeTab = tab;
+            tabBtns.forEach(b => {
+                const on = b.getAttribute('data-res-tab') === tab;
+                b.classList.toggle('active', on);
+                b.setAttribute('aria-selected', String(on));
+            });
+            if (select) select.value = tab;
+            apply();
+        }
+
+        tabBtns.forEach(btn => btn.addEventListener('click', () => setTab(btn.getAttribute('data-res-tab') || 'All')));
+        if (select) select.addEventListener('change', function () { setTab(select.value); });
+        if (search) { let t; search.addEventListener('input', function () { clearTimeout(t); t = setTimeout(apply, 150); }); }
+        if (clear) clear.addEventListener('click', function () { if (search) search.value = ''; setTab('All'); });
+
+        apply();
+    })();
+</script>
+</body>
+</html>

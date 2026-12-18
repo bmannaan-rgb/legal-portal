@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/head :: head('Frequently Asked Questions')}"></head>
+<body>
+<a class="skip-link" href="#mainContent">Skip to main content</a>
+<th:block th:replace="~{fragments/header :: siteHeader}"></th:block>
+
+<main id="mainContent">
+    <section class="page-hero">
+        <div class="container page-hero-inner">
+            <p class="eyebrow"><span class="eyebrow-line"></span><span>FAQ</span></p>
+            <h1 class="page-hero-title">Frequently asked questions</h1>
+            <p class="page-hero-text">Clear answers to common questions about legal aid, legal rights, and how to use this portal.</p>
+        </div>
+    </section>
+
+    <div class="breadcrumb-bar">
+        <div class="container">
+            <nav aria-label="Breadcrumb">
+                <ol class="breadcrumb">
+                    <li><a th:href="@{/}">Home</a></li>
+                    <li class="current" aria-current="page">FAQ</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container faq-layout">
+            <div>
+                <div class="section-header" style="margin-bottom:24px;">
+                    <p class="eyebrow"><span class="eyebrow-line"></span><span>Common Questions</span></p>
+                    <h2 class="section-title" style="font-size:2rem;">Answers you can trust</h2>
+                    <p class="section-subtitle">These answers are for general awareness. For official details, use the links to NALSA, KSLSA, and India Code.</p>
+                </div>
+
+                <div class="accordion" id="faqAccordion">
+                    <div class="accordion-item" th:each="faq, iter : ${faqs}">
+                        <button class="accordion-trigger"
+                                th:id="'faq-btn-' + ${iter.index}"
+                                th:aria-controls="'faq-panel-' + ${iter.index}"
+                                th:aria-expanded="${iter.index == 0} ? 'true' : 'false'">
+                            <span th:text="${faq.question}">Question</span>
+                            <i class="fa-solid fa-chevron-down accordion-icon" aria-hidden="true"></i>
+                        </button>
+                        <div class="accordion-panel"
+                             th:id="'faq-panel-' + ${iter.index}"
+                             th:aria-labelledby="'faq-btn-' + ${iter.index}"
+                             th:classappend="${iter.index == 0} ? 'open' : ''">
+                            <div class="accordion-panel-inner">
+                                <p th:text="${faq.answer}">Answer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="disclaimer-inline mt-24">
+                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                    <p><strong>Reminder:</strong> This portal provides general legal information only, not legal advice. For advice about your specific situation, consult a qualified lawyer or an authorised Legal Services Authority.</p>
+                </div>
+            </div>
+
+            <aside class="faq-aside">
+                <div class="aside-card">
+                    <h3><i class="fa-solid fa-link" aria-hidden="true"></i> Official links</h3>
+                    <div class="aside-links">
+                        <a href="https://nalsa.gov.in/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> NALSA (Legal Aid)</a>
+                        <a href="https://karnataka.nalsa.gov.in/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Karnataka SLSA</a>
+                        <a href="https://www.indiacode.nic.in/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> India Code (Laws)</a>
+                    </div>
+                </div>
+                <div class="aside-card">
+                    <h3><i class="fa-solid fa-compass" aria-hidden="true"></i> Next steps</h3>
+                    <p class="mb-16">Still not sure where to start? These pages can help.</p>
+                    <div class="aside-links">
+                        <a th:href="@{/rights}"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Know Your Rights</a>
+                        <a th:href="@{/legal-aid}"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Free Legal Aid</a>
+                        <a th:href="@{/complaints}"><i class="fa-solid fa-file-circle-check" aria-hidden="true"></i> Complaint Procedures</a>
+                    </div>
+                </div>
+                <div class="aside-card">
+                    <h3><i class="fa-solid fa-phone" aria-hidden="true"></i> Helplines</h3>
+                    <p class="muted-note">Verify on official sites. Emergency: <a href="tel:112" style="color:#a07f12;font-weight:700;">112</a>, Women: <a href="tel:181" style="color:#a07f12;font-weight:700;">181</a>, Cyber: <a href="tel:1930" style="color:#a07f12;font-weight:700;">1930</a>, NALSA: <a href="tel:15100" style="color:#a07f12;font-weight:700;">15100</a>.</p>
+                </div>
+            </aside>
+        </div>
+    </section>
+</main>
+
+<th:block th:replace="~{fragments/footer :: siteFooter}"></th:block>
+<script th:src="@{/js/main.js}"></script>
+<script th:src="@{/js/search.js}"></script>
+<script th:src="@{/js/chatbot.js}"></script>
+</body>
+</html>

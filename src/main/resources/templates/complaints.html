@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/head :: head('Complaint Procedures')}"></head>
+<body>
+<a class="skip-link" href="#mainContent">Skip to main content</a>
+<th:block th:replace="~{fragments/header :: siteHeader}"></th:block>
+
+<main id="mainContent">
+    <section class="page-hero">
+        <div class="container page-hero-inner">
+            <p class="eyebrow"><span class="eyebrow-line"></span><span>Complaint Procedures</span></p>
+            <h1 class="page-hero-title">Step-by-step complaint guides</h1>
+            <p class="page-hero-text">Clear, general guidance on how to raise common complaints in India. Procedures can vary by case and location — always verify details on the official portal or authority.</p>
+            <div class="page-hero-meta">
+                <span class="meta-pill"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Step-by-step guides</span>
+                <span class="meta-pill"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Downloadable checklists</span>
+                <span class="meta-pill"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> General information only</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="breadcrumb-bar">
+        <div class="container">
+            <nav aria-label="Breadcrumb">
+                <ol class="breadcrumb">
+                    <li><a th:href="@{/}">Home</a></li>
+                    <li class="current" aria-current="page">Complaint Procedures</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <div class="disclaimer-inline mb-24">
+                <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                <p><strong>Important:</strong> These are general awareness steps, not legal advice. Fees, timelines, and the correct forum can vary. Items marked <strong>[Verify on official site]</strong> must be confirmed on the official website/authority. In an emergency, call <strong>112</strong>.</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs" role="tablist" aria-label="Complaint type">
+                <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-consumer" id="tabbtn-consumer" data-tab="tab-consumer">
+                    <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> Consumer
+                </button>
+                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-women" id="tabbtn-women" data-tab="tab-women">
+                    <i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Women
+                </button>
+                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-labour" id="tabbtn-labour" data-tab="tab-labour">
+                    <i class="fa-solid fa-briefcase" aria-hidden="true"></i> Labour
+                </button>
+                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-cyber" id="tabbtn-cyber" data-tab="tab-cyber">
+                    <i class="fa-solid fa-shield-virus" aria-hidden="true"></i> Cyber
+                </button>
+                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-general" id="tabbtn-general" data-tab="tab-general">
+                    <i class="fa-solid fa-file-circle-exclamation" aria-hidden="true"></i> General / Police
+                </button>
+            </div>
+
+            <!-- Tab panels generated from guides -->
+            <div th:each="guide, iter : ${guides}"
+                 class="tab-panel"
+                 th:classappend="${iter.index == 0} ? 'active' : ''"
+                 th:id="'tab-' + ${guide.id}"
+                 role="tabpanel"
+                 th:aria-labelledby="'tabbtn-' + ${guide.id}">
+
+                <div class="content-card">
+                    <div class="guide-header">
+                        <div class="guide-icon"><i class="fa-solid" th:classappend="${guide.icon}" aria-hidden="true"></i></div>
+                        <div>
+                            <h2 th:text="${guide.title}">Guide title</h2>
+                            <p th:text="${guide.summary}">Summary</p>
+                        </div>
+                    </div>
+
+                    <div class="stepper" aria-label="Complaint steps">
+                        <div class="stepper-item" th:each="step, sIter : ${guide.steps}">
+                            <div class="stepper-marker">
+                                <div class="stepper-num" th:text="${sIter.count}">1</div>
+                                <div class="stepper-line"></div>
+                            </div>
+                            <div class="stepper-content">
+                                <h3 th:text="${step.heading}">Step heading</h3>
+                                <p th:text="${step.detail}">Step detail</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="checklist-box" th:attr="data-guide-id=${guide.id},data-guide-title=${guide.title}">
+                        <div style="display:flex; justify-content:space-between; gap:16px; align-items:flex-start; flex-wrap:wrap; margin-bottom:14px;">
+                            <div>
+                                <h3><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> Document checklist</h3>
+                                <p class="muted-note" style="margin:0;">Keep these ready where applicable. Requirements vary by case and forum.</p>
+                            </div>
+                            <button type="button" class="btn btn-outline btn-sm download-checklist-btn"
+                                    th:attr="data-guide-id=${guide.id}">
+                                <i class="fa-solid fa-download" aria-hidden="true"></i> Download checklist
+                            </button>
+                        </div>
+                        <ul th:id="'checklist-' + ${guide.id}">
+                            <li th:each="item : ${guide.checklist}">
+                                <i class="fa-solid fa-square-check" aria-hidden="true"></i>
+                                <span th:text="${item}">Checklist item</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-actions no-print" style="margin-top:24px;">
+                        <a class="btn btn-primary" th:href="${guide.officialPortalUrl}" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            <span th:text="'Visit: ' + ${guide.officialPortalName}">Official portal</span>
+                        </a>
+                        <a class="btn btn-secondary" th:href="@{/legal-aid}">
+                            <i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Find free legal aid
+                        </a>
+                        <button type="button" class="btn btn-secondary print-guide-btn">
+                            <i class="fa-solid fa-print" aria-hidden="true"></i> Print this guide
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Complaint FAQ accordion -->
+            <div class="section-header mt-32">
+                <p class="eyebrow"><span class="eyebrow-line"></span><span>Common Questions</span></p>
+                <h2 class="section-title" style="font-size:1.8rem;">Questions about filing complaints</h2>
+            </div>
+            <div class="accordion" id="complaintFaq">
+                <div class="accordion-item">
+                    <button class="accordion-trigger" aria-expanded="true" aria-controls="cq1" id="cq1-btn">
+                        <span>Do I need a lawyer to file a complaint?</span>
+                        <i class="fa-solid fa-chevron-down accordion-icon" aria-hidden="true"></i>
+                    </button>
+                    <div class="accordion-panel open" id="cq1" aria-labelledby="cq1-btn">
+                        <div class="accordion-panel-inner">
+                            <p>It depends on the type of complaint and the forum. Some processes can be started by individuals, while others may benefit from legal guidance. If you need help, you can contact a Legal Services Authority (DLSA/SLSA) to ask about free legal aid. This is general information only.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-trigger" aria-expanded="false" aria-controls="cq2" id="cq2-btn">
+                        <span>What if I don't have all the documents?</span>
+                        <i class="fa-solid fa-chevron-down accordion-icon" aria-hidden="true"></i>
+                    </button>
+                    <div class="accordion-panel" id="cq2" aria-labelledby="cq2-btn">
+                        <div class="accordion-panel-inner">
+                            <p>Collect whatever you have (bills, screenshots, messages, dates, names). Many authorities can guide you on what is essential. Check the official portal/office instructions for the specific requirements.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-trigger" aria-expanded="false" aria-controls="cq3" id="cq3-btn">
+                        <span>How long will it take?</span>
+                        <i class="fa-solid fa-chevron-down accordion-icon" aria-hidden="true"></i>
+                    </button>
+                    <div class="accordion-panel" id="cq3" aria-labelledby="cq3-btn">
+                        <div class="accordion-panel-inner">
+                            <p>Timelines vary by case type, forum, and location. This portal does not guess timelines. Look for timeline information on the official portal or ask the concerned authority. Items marked "[Verify on official site]" indicate where you should confirm.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-trigger" aria-expanded="false" aria-controls="cq4" id="cq4-btn">
+                        <span>Can this portal file a complaint for me?</span>
+                        <i class="fa-solid fa-chevron-down accordion-icon" aria-hidden="true"></i>
+                    </button>
+                    <div class="accordion-panel" id="cq4" aria-labelledby="cq4-btn">
+                        <div class="accordion-panel-inner">
+                            <p>No. This portal is for awareness and general information only. It does not file complaints, connect you with lawyers, or provide legal advice. Use the official links provided to access the correct authority or portal.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<th:block th:replace="~{fragments/footer :: siteFooter}"></th:block>
+
+<script th:src="@{/js/main.js}"></script>
+<script th:src="@{/js/search.js}"></script>
+<script th:src="@{/js/chatbot.js}"></script>
+<script>
+    // Tabs
+    (function () {
+        const btns = Array.from(document.querySelectorAll('.tab-btn[data-tab]'));
+        const panels = Array.from(document.querySelectorAll('.tab-panel'));
+        if (!btns.length) return;
+
+        function activate(id, pushHash) {
+            btns.forEach(b => {
+                const on = b.getAttribute('data-tab') === id;
+                b.classList.toggle('active', on);
+                b.setAttribute('aria-selected', String(on));
+                b.setAttribute('tabindex', on ? '0' : '-1');
+            });
+            panels.forEach(p => p.classList.toggle('active', p.id === id));
+            if (pushHash) {
+                const clean = id.replace('tab-', '');
+                history.replaceState(null, '', '#' + clean);
+            }
+        }
+
+        btns.forEach(btn => {
+            btn.addEventListener('click', function () { activate(btn.getAttribute('data-tab'), true); });
+            btn.addEventListener('keydown', function (e) {
+                if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+                e.preventDefault();
+                const idx = btns.indexOf(btn);
+                const next = e.key === 'ArrowRight' ? btns[(idx + 1) % btns.length] : btns[(idx - 1 + btns.length) % btns.length];
+                next.focus();
+                activate(next.getAttribute('data-tab'), true);
+            });
+        });
+
+        // Open tab from hash (e.g. /complaints#cyber)
+        const hash = (location.hash || '').replace('#', '').toLowerCase();
+        if (hash) {
+            const match = btns.find(b => b.getAttribute('data-tab') === 'tab-' + hash);
+            if (match) activate('tab-' + hash, false);
+        }
+    })();
+
+    // Download checklist (generates a .txt file)
+    (function () {
+        function downloadText(filename, text) {
+            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+        }
+
+        document.querySelectorAll('.download-checklist-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const guideId = btn.getAttribute('data-guide-id');
+                const panel = document.getElementById('tab-' + guideId);
+                if (!panel) return;
+                const title = (panel.querySelector('.guide-header h2') || {}).textContent || 'Complaint Checklist';
+                const items = Array.from(panel.querySelectorAll('#checklist-' + guideId + ' li span')).map(li => li.textContent.trim()).filter(Boolean);
+                const lines = [];
+                lines.push('LEGAL AID & RIGHTS AWARENESS PORTAL');
+                lines.push('Checklist: ' + title);
+                lines.push('Generated on: ' + new Date().toLocaleString());
+                lines.push('');
+                lines.push('DOCUMENTS / ITEMS TO KEEP READY:');
+                lines.push('----------------------------------------');
+                items.forEach((item, i) => lines.push((i + 1) + '. [ ] ' + item));
+                lines.push('');
+                lines.push('NOTES:');
+                lines.push('- This checklist is for general awareness only, not legal advice.');
+                lines.push('- Requirements vary by case and authority. Verify on the official website.');
+                lines.push('- Keep copies of all submissions and acknowledgement numbers.');
+                downloadText('checklist-' + guideId + '.txt', lines.join('\n'));
+                if (window.showToast) window.showToast('Checklist downloaded.', 'success');
+            });
+        });
+
+        document.querySelectorAll('.print-guide-btn').forEach(btn => {
+            btn.addEventListener('click', function () { window.print(); });
+        });
+    })();
+</script>
+</body>
+</html>

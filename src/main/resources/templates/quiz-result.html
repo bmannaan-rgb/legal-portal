@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/head :: head('Quiz Result')}"></head>
+<body>
+<a class="skip-link" href="#mainContent">Skip to main content</a>
+<th:block th:replace="~{fragments/header :: siteHeader}"></th:block>
+
+<main id="mainContent">
+    <section class="page-hero">
+        <div class="container page-hero-inner">
+            <p class="eyebrow"><span class="eyebrow-line"></span><span>Quiz Result</span></p>
+            <h1 class="page-hero-title">Your awareness score</h1>
+            <p class="page-hero-text">See how you did, review each question, and learn from the explanations. This quiz is for general awareness only.</p>
+        </div>
+    </section>
+
+    <div class="breadcrumb-bar">
+        <div class="container">
+            <nav aria-label="Breadcrumb">
+                <ol class="breadcrumb">
+                    <li><a th:href="@{/}">Home</a></li>
+                    <li><a th:href="@{/quiz}">Quiz</a></li>
+                    <li class="current" aria-current="page">Result</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container" id="quizResultApp">
+
+            <!-- No result state -->
+            <div id="noResultState" class="content-card" style="display:none; max-width:720px; margin:0 auto; text-align:center;">
+                <div class="error-icon" style="margin-bottom:10px;"><i class="fa-regular fa-clipboard" aria-hidden="true"></i></div>
+                <h2 class="page-card-title">No quiz result found</h2>
+                <p class="page-card-sub">It looks like you haven't completed a quiz in this session yet. Take the quiz to see your score and review.</p>
+                <a th:href="@{/quiz}" class="btn btn-primary"><i class="fa-solid fa-play" aria-hidden="true"></i> Take the Quiz</a>
+            </div>
+
+            <!-- Result content -->
+            <div id="resultContent" style="display:none;">
+                <div class="result-layout">
+                    <div class="result-card">
+                        <div class="score-ring" id="scoreRing">
+                            <div class="score-ring-inner">
+                                <div class="score-value" id="scoreValue">0%</div>
+                                <div class="score-label" id="scoreLabel">0 / 0 correct</div>
+                            </div>
+                        </div>
+                        <div class="result-badge" id="resultBadge"><i class="fa-solid fa-seedling" aria-hidden="true"></i> Beginner</div>
+                        <p class="result-message" id="resultMessage">Result message</p>
+
+                        <div class="result-stats">
+                            <div class="result-stat">
+                                <span class="result-stat-num" id="statCorrect">0</span>
+                                <span class="result-stat-label">Correct</span>
+                            </div>
+                            <div class="result-stat">
+                                <span class="result-stat-num" id="statWrong">0</span>
+                                <span class="result-stat-label">Wrong</span>
+                            </div>
+                            <div class="result-stat">
+                                <span class="result-stat-num" id="statTotal">0</span>
+                                <span class="result-stat-label">Total</span>
+                            </div>
+                        </div>
+
+                        <p class="muted-note mb-16"><strong>Category:</strong> <span id="resultCategoryLabel">All</span></p>
+
+                        <div class="btn-row" style="justify-content:center;">
+                            <button type="button" class="btn btn-primary" id="retakeBtn"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Retake Quiz</button>
+                        </div>
+                        <div class="btn-row mt-16" style="justify-content:center;">
+                            <a th:href="@{/rights}" class="btn btn-secondary btn-sm">Learn Rights</a>
+                            <a th:href="@{/quiz}" class="btn btn-secondary btn-sm">All Quizzes</a>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="section-header" style="margin-bottom:20px;">
+                            <p class="eyebrow"><span class="eyebrow-line"></span><span>Review Answers</span></p>
+                            <h2 class="section-title" style="font-size:1.8rem;">Question-by-question review</h2>
+                            <p class="section-subtitle">See the correct answer and a short explanation for each question.</p>
+                        </div>
+
+                        <div class="review-list" id="reviewList">
+                            <!-- Review items injected by quiz.js -->
+                        </div>
+
+                        <div class="disclaimer-inline mt-24">
+                            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                            <p><strong>Note:</strong> Quiz questions are for general awareness only and are based on well-known basics. For official legal text, visit <a href="https://www.indiacode.nic.in/" target="_blank" rel="noopener noreferrer" style="color:#a07f12; font-weight:600;">India Code</a>. For legal aid information, visit <a href="https://nalsa.gov.in/" target="_blank" rel="noopener noreferrer" style="color:#a07f12; font-weight:600;">NALSA</a>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<th:block th:replace="~{fragments/footer :: siteFooter}"></th:block>
+<script th:src="@{/js/main.js}"></script>
+<script th:src="@{/js/search.js}"></script>
+<script th:src="@{/js/chatbot.js}"></script>
+<script th:src="@{/js/quiz.js}"></script>
+</body>
+</html>

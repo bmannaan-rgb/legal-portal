@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/head :: head('Awareness Quiz')}"></head>
+<body>
+<a class="skip-link" href="#mainContent">Skip to main content</a>
+<th:block th:replace="~{fragments/header :: siteHeader}"></th:block>
+
+<main id="mainContent">
+    <section class="page-hero">
+        <div class="container page-hero-inner">
+            <p class="eyebrow"><span class="eyebrow-line"></span><span>Awareness Quiz</span></p>
+            <h1 class="page-hero-title">Test your legal awareness</h1>
+            <p class="page-hero-text">A short, friendly quiz on basic legal rights and free legal aid in India. Learn from explanations after each question. For awareness only — not legal advice.</p>
+            <div class="page-hero-meta">
+                <span class="meta-pill"><i class="fa-solid fa-circle-question" aria-hidden="true"></i> One question at a time</span>
+                <span class="meta-pill"><i class="fa-solid fa-clock" aria-hidden="true"></i> 30 seconds per question</span>
+                <span class="meta-pill"><i class="fa-solid fa-award" aria-hidden="true"></i> Score &amp; review at the end</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="breadcrumb-bar">
+        <div class="container">
+            <nav aria-label="Breadcrumb">
+                <ol class="breadcrumb">
+                    <li><a th:href="@{/}">Home</a></li>
+                    <li class="current" aria-current="page">Awareness Quiz</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container" id="quizApp">
+
+            <!-- Setup panel -->
+            <div id="quizSetup">
+                <div class="quiz-setup">
+                    <div class="content-card reveal">
+                        <p class="eyebrow"><span class="eyebrow-line"></span><span>Choose a Category</span></p>
+                        <h2 class="page-card-title">Pick a quiz topic</h2>
+                        <p class="page-card-sub">Select a category, then start the quiz. You can also choose "All categories" for a mixed quiz.</p>
+
+                        <div class="quiz-option-cards" id="quizCategoryGrid">
+                            <button type="button" class="quiz-cat-card" data-category="All" th:classappend="${selectedCategory == 'All'} ? 'selected' : ''">
+                                <h3>All Categories</h3>
+                                <p>Mixed questions from all topics</p>
+                            </button>
+                            <button type="button" class="quiz-cat-card" th:each="cat : ${categories}" th:data-category="${cat}" th:classappend="${selectedCategory == cat} ? 'selected' : ''">
+                                <h3 th:text="${cat}">Category</h3>
+                                <p th:text="'Questions about ' + ${cat}">Description</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="content-card reveal">
+                        <p class="eyebrow"><span class="eyebrow-line"></span><span>Ready?</span></p>
+                        <h2 class="page-card-title">Before you start</h2>
+                        <ul class="check-list">
+                            <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span><strong>Category:</strong> <span id="selectedCategoryLabel" th:text="${selectedCategory == 'All' ? 'All categories' : selectedCategory}">All categories</span></span></li>
+                            <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span><strong>Questions:</strong> <span id="quizQuestionCount" th:text="${#lists.size(questions)}">0</span> questions</span></li>
+                            <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span><strong>Time:</strong> 30 seconds per question (auto-moves when time runs out)</span></li>
+                            <li><span class="check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span><strong>Result:</strong> score, badge, and an explanation for every question</span></li>
+                        </ul>
+
+                        <div class="disclaimer-inline mb-24">
+                            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                            <p><strong>Note:</strong> This quiz is for general awareness only. Questions are based on well-known basics and do not constitute legal advice.</p>
+                        </div>
+
+                        <button type="button" class="btn btn-primary" id="startQuizBtn">
+                            <i class="fa-solid fa-play" aria-hidden="true"></i> Start Quiz
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz panel -->
+            <div id="quizPanel" style="display:none;">
+                <div class="quiz-shell">
+                    <div class="quiz-progress">
+                        <div class="quiz-progress-top">
+                            <span><strong id="progressText">Question 1 of 5</strong></span>
+                            <span id="questionCounter">1 / 5</span>
+                        </div>
+                        <div class="progress-track" aria-hidden="true">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-card">
+                        <div class="quiz-meta">
+                            <div>
+                                <p class="quiz-q-category"><span id="questionCategory">Category</span> &bull; <span id="questionDifficulty">Beginner</span></p>
+                                <h2 class="quiz-question" id="questionText">Question text</h2>
+                            </div>
+                            <div class="quiz-timer" id="timerBox" aria-live="polite">
+                                <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                                <span><span id="timerValue">30</span>s</span>
+                            </div>
+                        </div>
+
+                        <div class="quiz-options" id="optionsWrap" aria-label="Answer options">
+                            <!-- Options injected by quiz.js -->
+                        </div>
+
+                        <div class="quiz-nav">
+                            <div class="quiz-nav-left">
+                                <button type="button" class="btn btn-secondary" id="prevBtn">
+                                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous
+                                </button>
+                                <button type="button" class="btn btn-outline" id="changeCategoryBtn">
+                                    <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Change category
+                                </button>
+                            </div>
+                            <div class="quiz-nav-right">
+                                <button type="button" class="btn btn-primary" id="nextBtn">
+                                    Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                                <button type="button" class="btn btn-primary" id="submitBtn" style="display:none;">
+                                    <i class="fa-solid fa-check" aria-hidden="true"></i> Submit Quiz
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="muted-note mt-16" style="text-align:center;">
+                        <i class="fa-solid fa-circle-info" aria-hidden="true" style="color:#a07f12;"></i>
+                        Select an option to record your answer. You can go back before submitting.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<th:block th:replace="~{fragments/footer :: siteFooter}"></th:block>
+
+<!-- Inject quiz data from the server model -->
+<script th:inline="javascript">
+    window.__QUIZ_DATA__ = {
+        selectedCategory: /*[[${selectedCategory}]]*/ 'All',
+        categories: /*[[${categories}]]*/ [],
+        questions: [
+            /*[# th:each="q,iter : ${questions}"]*/
+            {
+                id: /*[[${q.id}]]*/ 0,
+                category: /*[[${q.category}]]*/ '',
+                difficulty: /*[[${q.difficulty}]]*/ '',
+                question: /*[[${q.question}]]*/ '',
+                options: /*[[${q.options}]]*/ [],
+                correctIndex: /*[[${q.correctIndex}]]*/ 0,
+                explanation: /*[[${q.explanation}]]*/ ''
+            }/*[# th:if="${!iter.last}"]*/,/*[/]*/
+            /*[/]*/
+        ]
+    };
+</script>
+<script th:src="@{/js/main.js}"></script>
+<script th:src="@{/js/search.js}"></script>
+<script th:src="@{/js/chatbot.js}"></script>
+<script th:src="@{/js/quiz.js}"></script>
+</body>
+</html>
